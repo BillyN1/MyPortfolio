@@ -18,10 +18,10 @@
   --bold: 700;
   --gap: clamp(18px, 2.200vw, 28px);
 }
-/* Dark is the default. The blue is the manual’s blazer. */
+/* Dark is the default. The blue is NASA blue, Pantone 661 C. */
 :root[data-mode='dark'] {
   color-scheme: dark;
-  --blue: #134789;
+  --blue: #0b3d91;
   --ground: #0f0f0f;
   --ink: #f5f4f0;
   --gray-text: #a8a69a;
