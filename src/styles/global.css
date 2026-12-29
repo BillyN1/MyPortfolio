@@ -74,7 +74,8 @@ main .grid > :not(.captions, .figures), footer .grid > * { align-self: first bas
 .wide > *, .prose > :is(p, ul) { max-width: 36em; }
 .meta { color: var(--gray-text); }
 .small, .captions { font-size: .8125rem; line-height: 1.400; }
-.intro span, .line { display: block; text-wrap: balance; }
+.intro span, .line { display: block; }
+.intro span { text-wrap: balance; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; background: var(--ground); color: var(--ink); padding: 12px 18px; z-index: 5; }
 .skip:focus { top: 12px; }
