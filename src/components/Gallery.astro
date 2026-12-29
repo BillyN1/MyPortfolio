@@ -1,6 +1,7 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import type { Photo } from '../lib/photos';
+import { justify } from '../lib/rows';
 
 interface Props {
   photos: Photo[];
@@ -8,15 +9,20 @@ interface Props {
 }
 const { photos, label } = Astro.props;
 const large = await Promise.all(photos.map((p) => getImage({ src: p.image, width: Math.min(2000, p.image.width), format: 'webp', quality: 86 })));
+
+// Row widths for wide screens, tablets and phones, as multiples of the row height.
+const ratios = photos.map((p) => p.image.width / p.image.height);
+const [wide, medium, narrow] = [6.2, 4.2, 2.4].map((target) => justify(ratios, target));
+const width = ({ share, gaps }: (typeof wide)[number]) => `calc((100% - ${gaps} * var(--gap)) * ${share.toFixed(5)} - .02px)`;
 ---
 
 <ul class="gallery" aria-label={label}>
   {photos.map((photo, i) => {
-    const ratio = photo.image.width / photo.image.height;
+    const sizes = `(max-width: 560px) ${Math.ceil(narrow[i].share * 94)}vw, (max-width: 900px) ${Math.ceil(medium[i].share * 94)}vw, ${Math.ceil(wide[i].share * 1160)}px`;
     return (
-      <li style={`--r:${ratio.toFixed(4)}`}>
+      <li style={`--r:${ratios[i].toFixed(4)};--wide:${width(wide[i])};--medium:${width(medium[i])};--narrow:${width(narrow[i])}`}>
         <a href={large[i].src} data-title={photo.title} data-details={photo.details}>
-          <Image src={photo.image} alt={photo.alt} widths={[400, 800, 1200]} sizes={`(max-width: 600px) 94vw, ${Math.round(ratio * 360)}px`} loading="lazy" />
+          <Image src={photo.image} alt={photo.alt} widths={[400, 800, 1200]} sizes={sizes} loading="lazy" />
         </a>
       </li>
     );

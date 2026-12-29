@@ -53,7 +53,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   </section>
 
   {featured.length > 0 && (
-    <section class="band dark">
+    <section class="band rule">
       <div class="wrap">
         <h2>On film</h2>
         <Gallery photos={featured} label="Selected film photographs" />

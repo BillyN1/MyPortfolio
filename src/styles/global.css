@@ -48,7 +48,6 @@ a:hover { text-decoration-thickness: 3px; }
 .intro > p { font-size: clamp(1.100rem, 1.600vw, 1.300rem); line-height: 1.480; max-width: 32em; }
 
 .band { padding-block: clamp(48px, 7vw, 96px); }
-.dark { background: #0f0e0c; color: #f3f0e9; color-scheme: dark; }
 .rule { padding-top: 0; }
 .project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 5vw, 72px); padding-block: clamp(28px, 4vw, 52px); border-top: 1px solid var(--line); }
 h2 + .project { border: 0; }
@@ -73,14 +72,13 @@ h2 + .project { border: 0; }
 .outside dt { font-size: 1.450rem; line-height: 1.200; font-weight: 650; }
 .outside dd { max-width: 62ch; }
 
-/* Rows fill the width; each picture grows in proportion to its shape, so nothing is cropped. */
-.gallery { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.gallery li { flex: calc(var(--r) * 100) 1 calc(var(--r) * 270px); }
-.gallery::after { content: ''; flex: 99999 0 0; }
+/* Rows are worked out at build time (src/lib/rows.ts) and always end flush; nothing is cropped. */
+.gallery { --gap: 6px; list-style: none; display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: 28px; }
+.gallery li { width: var(--wide); }
 .gallery a { display: block; }
-.gallery img { width: 100%; aspect-ratio: var(--r); background: #2a2622; }
+.gallery img { width: 100%; aspect-ratio: var(--r); background: #eceae5; }
 .gallery + .viewer + .links { margin-top: 20px; }
-.gallery-page { min-height: 80vh; }
+.gallery-page { min-height: 80vh; padding-top: clamp(20px, 3vw, 40px); }
 .viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; background: #0f0e0c; color: #f3f0e9; }
 .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
 .viewer figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; justify-items: center; }
@@ -112,6 +110,7 @@ h2 + .project { border: 0; }
 .foot .small { margin-top: 52px; }
 
 @media (max-width: 900px) {
+  .gallery li { width: var(--medium); }
   .columns, .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -121,6 +120,8 @@ h2 + .project { border: 0; }
   .lead .phone { right: 0; }
 }
 @media (max-width: 560px) {
+  .gallery { --gap: 4px; }
+  .gallery li { width: var(--narrow); }
   body { font-size: 16px; }
   .prose th, .prose td { padding-right: 8px; font-size: .940rem; }
 }
