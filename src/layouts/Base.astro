@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/national-park/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import { profile } from '../lib/profile';
+import { film } from '../lib/photos';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.description } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const card = new URL(url('/social-card.png'), Astro.site);
+
+const nav = [
+  { label: 'Projects', href: url('/#projects') },
+  { label: 'Research', href: url('/#research') },
+  ...(film.length ? [{ label: 'Photography', href: url('/photography/') }] : []),
+  { label: 'Contact', href: url('/#contact') },
+];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(url('/'), Astro.site).href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Illinois Urbana-Champaign' },
+  sameAs: [profile.github, profile.linkedin].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffc21a" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={card} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="home" href={url('/')}>{profile.name}</a>
+      <nav aria-label="Main">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot" id="contact">
+      <div class="wrap contact">
+        <div>
+          <h2>{profile.lookingFor.title}</h2>
+          <p>{profile.lookingFor.text}</p>
+        </div>
+        <ul>
+          {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+          {profile.resume && <li><a href={url(profile.resume)} target="_blank" rel="noopener">Résumé (PDF)</a></li>}
+          {profile.linkedin && <li><a href={profile.linkedin}>LinkedIn</a></li>}
+          {profile.github && <li><a href={profile.github}>GitHub</a></li>}
+        </ul>
+      </div>
+      <p class="wrap small">
+        Built with Astro and Claude Code. <a href={`${profile.github}/MyPortfolio`}>See the source</a>.
+      </p>
+    </footer>
+  </body>
+</html>

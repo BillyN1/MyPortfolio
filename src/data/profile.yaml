@@ -1,0 +1,58 @@
+# Everything personal on the site is edited here.
+# A field left empty is simply not shown.
+
+name: Runzi Ni
+description: First-year student at the University of Illinois Urbana-Champaign, working toward engineering, with an interest in hardware.
+intro: >-
+  I’m a first-year at the University of Illinois Urbana-Champaign, working
+  toward engineering and most drawn to hardware. I build web apps, put
+  together PCs, and photograph on film.
+
+email: ""
+github: https://github.com/BillyN1
+linkedin: ""
+# A PDF in public/. The buttons disappear if the file is missing.
+resume: Runzi_Ni_Resume.pdf
+
+lookingFor:
+  title: Looking for a lab
+  text: >-
+    I’d like to join a research group as an undergraduate, ideally one that
+    builds or tests hardware. I can already help with software, literature
+    review and photographing a setup, and I’m ready to learn the bench work.
+
+research:
+  - title: Challenges and Countermeasures of Functionalized Graphene Materials in Water Purification
+    # Link to the published paper
+    url: ""
+    venue: ICTAST 2025, literature review
+    dates: February to October 2025
+    text: >-
+      Pollution in the Xiaoqing River, in my hometown of Jinan, got me reading
+      about water treatment. In a research program taught by Professor Zhu of
+      Tsinghua University, I reviewed the literature on graphene-based
+      treatment and published the review at the 2025 International Conference
+      on Technological Advancements and Societal Transformation.
+
+study:
+  - term: Fall 2026
+    courses:
+      - Computer Science, CS 124 Honors (Java)
+      - Calculus
+      - Chemistry with lab
+      - Writing and Research
+  - term: Spring 2027
+    courses:
+      - "University Physics: Mechanics"
+      - Computer Science II (C++)
+      - Calculus II
+
+outside:
+  - name: Photography
+    text: Member of Flashpoint Photography Club at UIUC since September 2026, shooting film and digital, from Turkey Run State Park to the night sky. Before that, vice president of my high school’s photography club.
+  - name: Counter-Strike 2
+    text: Substitute player for the main Illini Esports team, competing against other universities.
+  - name: Teaching
+    text: I founded a math and science study group in high school. It grew to 15 members, with discussions, science experiments and tutoring.
+  - name: Everything else
+    text: Building PCs, cycling and skiing.

@@ -1,0 +1,210 @@
+---
+/*
+ * A 35 mm camera seen from behind with its back open, and a working model of its shutter.
+ *
+ * A horizontal cloth shutter has two curtains. The first uncovers the frame, the second
+ * covers it again, and the delay between them is the shutter speed. Above the sync speed
+ * the second curtain leaves before the first arrives, so only a moving slit is ever open.
+ * Curtain speed is treated as constant here; real curtains speed up along the way.
+ */
+const FRAME_MM = 36;
+const TRAVEL_MS = 14; // time for one curtain to cross the frame
+const speeds = [60, 125, 250, 500, 1000];
+const initial = 125;
+
+// Film gate in SVG units, 36:24
+const gate = { x: 222, y: 186, w: 330, h: 220 };
+const slit = Math.min(1, 1000 / initial / TRAVEL_MS) * gate.w;
+const rest = { first: (gate.w + slit) / 2, second: (gate.w - slit) / 2 };
+
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<figure class="shutter" id="shutter" data-width={gate.w} data-travel={TRAVEL_MS} data-frame={FRAME_MM}>
+  <svg viewBox="20 6 772 504" role="img" aria-labelledby="shutter-title">
+    <title id="shutter-title">The back of an open 35 mm film camera, with its two shutter curtains part-way across the frame</title>
+    <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbfaf6" /><stop offset="1" stop-color="#b8b3a8" />
+      </linearGradient>
+      <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8f8a80" /><stop offset=".35" stop-color="#f4f1ea" /><stop offset="1" stop-color="#77726a" />
+      </linearGradient>
+      <linearGradient id="spool" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#26231f" /><stop offset=".35" stop-color="#5a544b" /><stop offset="1" stop-color="#1c1a17" />
+      </linearGradient>
+      <linearGradient id="can" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#d9d4c8" /><stop offset=".35" stop-color="#ffffff" /><stop offset="1" stop-color="#b9b3a6" />
+      </linearGradient>
+      <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4b453d" /><stop offset="1" stop-color="#322d28" />
+      </linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3f9fcb" /><stop offset="1" stop-color="#c9e9f0" />
+      </linearGradient>
+      <clipPath id="gate"><rect x={gate.x} y={gate.y} width={gate.w} height={gate.h} rx="3" /></clipPath>
+    </defs>
+
+    <path d="M52 462h716l-22 22H86z" fill="#dc9f00" />
+
+    <!-- Top plate and controls -->
+    <g>
+      <rect x="112" y="66" width="22" height="20" fill="url(#shaft)" />
+      <rect x="82" y="42" width="82" height="28" rx="4" fill="url(#chrome)" />
+      <path d={range(9).map((i) => `M${92 + i * 8} 44v24`).join('')} stroke="#8f8a80" stroke-width="2" />
+      <rect x="566" y="66" width="66" height="20" fill="url(#shaft)" />
+      <rect x="556" y="36" width="86" height="34" rx="4" fill="url(#chrome)" />
+      <path d={range(9).map((i) => `M${567 + i * 8} 38v30`).join('')} stroke="#8f8a80" stroke-width="2" />
+      <g class="release"><rect x="668" y="62" width="34" height="26" rx="5" fill="#c8261b" /><rect x="668" y="62" width="34" height="8" rx="4" fill="#e8574c" /></g>
+      <path d="M40 158V104q0-22 22-22h218l34-58q6-10 18-10h136q12 0 18 10l34 58h218q22 0 22 22v54z" fill="url(#chrome)" />
+      <path d="M40 140h720v18H40z" fill="#a49e92" />
+      <rect x="346" y="60" width="108" height="56" rx="10" fill="#1b1916" />
+      <rect x="360" y="70" width="80" height="36" rx="5" fill="#33485a" />
+      <path d="M360 102l34-32h22l-38 36h-13q-5 0-5-4z" fill="#5b7890" />
+    </g>
+
+    <!-- Body and film chamber -->
+    <rect x="30" y="150" width="740" height="312" rx="30" fill="#2a2622" />
+    <rect x="48" y="164" width="704" height="284" rx="16" fill="#0f0e0c" />
+
+    <!-- Film cartridge -->
+    <g>
+      <path d="M176 200h30q8 0 8 8v176q0 8-8 8h-30z" fill="#6b4a33" />
+      <path d={range(9).flatMap((i) => [205, 379].filter(() => i < 3).map((y) => `M${182 + i * 10} ${y}h5v7h-5z`)).join('')} fill="#0f0e0c" />
+      <rect x="112" y="172" width="28" height="20" fill="#3a352f" />
+      <rect x="66" y="188" width="118" height="216" rx="8" fill="url(#can)" />
+      <rect x="66" y="188" width="118" height="16" rx="7" fill="#1b1916" />
+      <rect x="66" y="388" width="118" height="16" rx="7" fill="#1b1916" />
+      <rect x="66" y="222" width="118" height="70" fill="#c8261b" />
+      <text x="125" y="272" text-anchor="middle" class="engraved" font-size="44" fill="#fff">400</text>
+      <text x="125" y="330" text-anchor="middle" class="engraved" font-size="20" fill="#1b1916">35 mm</text>
+      <text x="125" y="358" text-anchor="middle" class="engraved" font-size="20" fill="#1b1916">36 exp</text>
+    </g>
+
+    <!-- Film rails, sprocket and take-up spool -->
+    <rect x="204" y="170" width="366" height="8" rx="3" fill="url(#chrome)" />
+    <rect x="204" y="414" width="366" height="8" rx="3" fill="url(#chrome)" />
+    <rect x="590" y="172" width="20" height="248" fill="url(#shaft)" />
+    {[186, 390].map((y) => <path d={`M582 ${y}h36v5h-36zM582 ${y + 10}h36v5h-36z`} fill="#d6d1c6" />)}
+    <rect x="638" y="172" width="92" height="248" rx="6" fill="url(#spool)" />
+    <rect x="638" y="172" width="92" height="14" rx="6" fill="#6d665b" />
+    <rect x="638" y="406" width="92" height="14" rx="6" fill="#6d665b" />
+    {[0, 1, 2].map((i) => <rect x={654 + i * 24} y="206" width="9" height="180" rx="4" fill="#12100e" />)}
+
+    <!-- The frame: what the lens projects, upside down, behind the curtains -->
+    <g clip-path="url(#gate)">
+      <g transform={`rotate(180 ${gate.x + gate.w / 2} ${gate.y + gate.h / 2}) translate(${gate.x} ${gate.y})`}>
+        <rect width="330" height="220" fill="url(#sky)" />
+        <path d="M32 62q4-20 26-18 10-22 34-16 20 4 22 20 24-4 26 14z" fill="#fff" />
+        <path d="M206 44q3-13 18-12 8-14 24-10 14 3 15 13 17-2 18 9z" fill="#eef8fa" />
+        <path d="M0 146h330v74H0z" fill="#e3b341" />
+        <path d="M0 146q50-14 96-4t92-3 142 2v14H0z" fill="#4f7f4a" />
+        <path d="M116 142V84h22v58zM140 142V84h22v58zM164 142V84h22v58z" fill="#e9ecec" />
+        <path d="M130 142V84h8v58zM154 142V84h8v58zM178 142V84h8v58z" fill="#a9b6ba" />
+        <path d="M116 84q11-13 22 0zM140 84q11-13 22 0zM164 84q11-13 22 0z" fill="#c6d0d2" />
+        <path d="M188 142V66h22v76z" fill="#d9dfe0" /><path d="M202 142V66h8v76z" fill="#98a7ac" /><path d="M184 66l15-14 15 14z" fill="#c8261b" />
+        <path d="M165 156L-60 220h54zM165 156L40 220h42zM165 156l-28 64h38zM165 156l66 64h42zM165 156l170 64h60z" fill="#bd8a1f" />
+      </g>
+      <g id="curtain-1" style={`transform:translateX(${-rest.first}px)`}>
+        <rect x={gate.x} y={gate.y} width={gate.w} height={gate.h} fill="url(#cloth)" />
+        <rect x={gate.x + gate.w - 5} y={gate.y} width="5" height={gate.h} fill="#cfcac0" />
+      </g>
+      <g id="curtain-2" style={`transform:translateX(${-rest.second}px)`}>
+        <rect x={gate.x + gate.w} y={gate.y} width={gate.w} height={gate.h} fill="url(#cloth)" />
+        <rect x={gate.x + gate.w} y={gate.y} width="5" height={gate.h} fill="#cfcac0" />
+      </g>
+    </g>
+    <rect x={gate.x} y={gate.y} width={gate.w} height={gate.h} rx="3" fill="none" stroke="#5a544b" stroke-width="3" />
+
+    <g class="labels" id="shutter-labels">
+      <path d="M252 384v78M387 384v78M522 384v78" stroke="#fff" stroke-width="1.500" />
+      <path d="M252 462v20M387 462v20M522 462v20" stroke="#1b1916" stroke-width="1.500" />
+      <circle cx="252" cy="384" r="4" fill="#fff" /><circle cx="387" cy="384" r="4" fill="#fff" /><circle cx="522" cy="384" r="4" fill="#fff" />
+      <text x="296" y="502" text-anchor="end">First curtain</text>
+      <text x="387" y="502" text-anchor="middle">Image, inverted</text>
+      <text x="474" y="502">Second curtain</text>
+    </g>
+  </svg>
+
+  <figcaption>
+    <fieldset>
+      <legend>Shutter speed</legend>
+      {speeds.map((s) => (
+        <label><input type="radio" name="speed" value={s} checked={s === initial} /><span>1/{s}</span></label>
+      ))}
+    </fieldset>
+    <button type="button" id="release">Release the shutter</button>
+    <p id="shutter-note" aria-live="polite">At 1/125 s the curtains leave a gap 20.6 mm wide, so the 36 mm frame is never fully open.</p>
+    <p class="small">Slowed 100 times. Simplified to a constant curtain speed, 14 ms across the frame.</p>
+  </figcaption>
+</figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('#shutter')!;
+  const width = Number(figure.dataset.width);
+  const travel = Number(figure.dataset.travel);
+  const frame = Number(figure.dataset.frame);
+  const first = figure.querySelector<SVGGElement>('#curtain-1')!;
+  const second = figure.querySelector<SVGGElement>('#curtain-2')!;
+  const note = figure.querySelector<HTMLElement>('#shutter-note')!;
+  const release = figure.querySelector<HTMLButtonElement>('#release')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const SLOWDOWN = 100;
+  let exposure = 1000 / 125; // ms
+  let run = 0; // animation frame of the current run
+
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+  /** Places both curtains as they are `t` milliseconds after the release. */
+  function place(t: number) {
+    first.style.transform = `translateX(${-clamp(t / travel) * width}px)`;
+    second.style.transform = `translateX(${-clamp((t - exposure) / travel) * width}px)`;
+  }
+  const middle = () => (travel + exposure) / 2;
+
+  function sweep(from: number, to: number, done: () => void) {
+    cancelAnimationFrame(run);
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = from + (now - start) / SLOWDOWN;
+      place(Math.min(t, to));
+      if (t < to) run = requestAnimationFrame(step);
+      else done();
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  let pause: number | undefined;
+  function fire() {
+    clearTimeout(pause);
+    figure.classList.add('moving');
+    sweep(0, travel + exposure, () => {
+      // Wind on, then stop half-way through the next exposure so the frame stays in view.
+      pause = window.setTimeout(() => sweep(0, middle(), settle), 700);
+    });
+  }
+  function settle() {
+    figure.classList.remove('moving');
+    figure.classList.toggle('open', exposure >= travel);
+    place(middle());
+  }
+
+  figure.querySelectorAll<HTMLInputElement>('[name=speed]').forEach((input) =>
+    input.addEventListener('change', () => {
+      cancelAnimationFrame(run);
+      clearTimeout(pause);
+      exposure = 1000 / Number(input.value);
+      const gap = (frame * exposure) / travel;
+      note.textContent =
+        exposure >= travel
+          ? `At 1/${input.value} s the whole frame is open for ${(exposure - travel).toFixed(1)} ms before the second curtain leaves. That is when a flash can fire.`
+          : `At 1/${input.value} s the curtains leave a gap ${gap.toFixed(1)} mm wide, so the ${frame} mm frame is never fully open.`;
+      settle();
+    }),
+  );
+  release.addEventListener('click', fire);
+  // The browser may restore an earlier choice after a reload.
+  figure.querySelector<HTMLInputElement>('[name=speed]:checked:not([value="125"])')?.dispatchEvent(new Event('change'));
+  if (!calm.matches) pause = window.setTimeout(fire, 1200);
+</script>

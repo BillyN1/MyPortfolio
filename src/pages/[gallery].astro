@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { film } from '../lib/photos';
+
+// The page exists only once there are photographs to show.
+export const getStaticPaths = () => (film.length ? [{ params: { gallery: 'photography' } }] : []);
+---
+
+<Base title="Photography" description="Film photographs by Runzi Ni.">
+  <section class="band dark gallery-page">
+    <div class="wrap">
+      <h1>Photography</h1>
+      <Gallery photos={film} label="Film photographs" />
+    </div>
+  </section>
+</Base>

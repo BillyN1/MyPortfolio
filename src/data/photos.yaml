@@ -1,0 +1,12 @@
+# Captions for the pictures in src/photos/film and src/photos/life.
+# Pictures without an entry still appear, just without a caption.
+#
+# turkey-run-01.jpg:
+#   title: Sandstone, early morning
+#   alt: Sunlight reaching the floor of a narrow sandstone canyon   # what the picture shows
+#   place: Turkey Run State Park, Indiana
+#   date: October 2026
+#   camera: ""
+#   film: ""
+#   order: 1          # lower comes first
+#   featured: true    # also shown on the home page

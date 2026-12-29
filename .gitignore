@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+# Full-size originals waiting for `npm run photos`; never committed.
+photos-inbox/
