@@ -3,10 +3,12 @@
 
 name: Runzi Ni
 description: First-year student at the University of Illinois Urbana-Champaign, working toward engineering, with an interest in hardware.
+affiliation:
+  - University of Illinois
+  - Urbana-Champaign
 intro: >-
-  I’m a first-year at the University of Illinois Urbana-Champaign, working
-  toward engineering and most drawn to hardware. I build web apps, put
-  together PCs, and photograph on film.
+  I’m a first-year student working toward engineering and most drawn to
+  hardware. I build web apps, put together PCs, and photograph on film.
 
 email: ""
 github: https://github.com/BillyN1

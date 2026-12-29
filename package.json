@@ -10,7 +10,7 @@
     "photos": "node scripts/add-photos.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/roboto": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
     "astro": "^7.5.4",
     "js-yaml": "^5.6.2",
     "sharp": "^0.35.6"

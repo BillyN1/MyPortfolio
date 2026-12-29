@@ -7,6 +7,7 @@ const text = z.string().nullish().transform((v) => v?.trim() ?? '');
 const schema = z.object({
   name: z.string(),
   description: z.string(),
+  affiliation: z.array(z.string()),
   intro: z.string(),
   email: text,
   github: text,

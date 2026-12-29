@@ -2,6 +2,10 @@
 
 A static personal site: projects, research, coursework and film photography. Built with [Astro](https://astro.build) and TypeScript, deployed to GitHub Pages, developed with Claude Code.
 
+## Design
+
+The layout follows the principles of the 1976 NASA Graphics Standards Manual (NHB 1430.2): one three-column grid, Helvetica in a light and a bold weight set flush left, thin rules between subjects, and black on white with a single red. Devices without Helvetica Neue get Inter. The site uses none of NASA’s logos and has no connection to the agency.
+
 ## Run it
 
 Needs Node.js 22.23 or newer.

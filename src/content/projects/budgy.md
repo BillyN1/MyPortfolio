@@ -12,5 +12,5 @@ part:
 links:
   - { label: Open the app, href: "https://use-budgy.vercel.app" }
 images:
-  - { src: ./images/budgy-form.webp, alt: "Budgy’s Plan a trip form, asking for the budget, number of people, trip length, start date and travel tier" }
+  - { src: ./images/budgy-form.webp, alt: "Budgy’s Plan a trip form, asking for the budget, number of people, trip length, start date and travel tier", caption: The budget form I built }
 ---

@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/roboto/wght.css';
+import '@fontsource-variable/inter/opsz.css';
 import '../styles/global.css';
+import Arrow from '../components/Arrow.astro';
 import { profile } from '../lib/profile';
 import { film } from '../lib/photos';
 import { url } from '../lib/url';
@@ -37,7 +38,7 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#c8192e" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -51,28 +52,30 @@ const person = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="home" href={url('/')}>{profile.name}</a>
-      <nav aria-label="Main">
-        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
+      <div class="wrap grid">
+        <a class="home" href={url('/')}>{profile.name}</a>
+        <nav aria-label="Main">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+      </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="foot" id="contact">
-      <div class="wrap contact">
-        <div>
-          <h2>{profile.lookingFor.title}</h2>
+    <footer id="contact">
+      <div class="foot-title"><div class="wrap"><h2>{profile.lookingFor.title}</h2></div></div>
+      <div class="foot-body">
+        <div class="wrap grid">
+          <p class="small">
+            Built with Astro and Claude Code.<br /><a href={`${profile.github}/MyPortfolio`}>See the source</a>
+          </p>
           <p>{profile.lookingFor.text}</p>
+          <ul class="directory">
+            {profile.email && <li><a href={`mailto:${profile.email}`}><Arrow />{profile.email}</a></li>}
+            {profile.resume && <li><a href={url(profile.resume)} target="_blank" rel="noopener"><Arrow />Résumé (PDF)</a></li>}
+            {profile.linkedin && <li><a href={profile.linkedin}><Arrow />LinkedIn</a></li>}
+            {profile.github && <li><a href={profile.github}><Arrow />GitHub</a></li>}
+          </ul>
         </div>
-        <ul>
-          {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
-          {profile.resume && <li><a href={url(profile.resume)} target="_blank" rel="noopener">Résumé (PDF)</a></li>}
-          {profile.linkedin && <li><a href={profile.linkedin}>LinkedIn</a></li>}
-          {profile.github && <li><a href={profile.github}>GitHub</a></li>}
-        </ul>
       </div>
-      <p class="wrap small">
-        Built with Astro and Claude Code. <a href={`${profile.github}/MyPortfolio`}>See the source</a>.
-      </p>
     </footer>
   </body>
 </html>

@@ -14,8 +14,8 @@ links:
   - { label: Open the app, href: "https://billyn1.github.io/whatsnext/" }
   - { label: Published code, href: "https://github.com/BillyN1/whatsnext" }
 images:
-  - { src: ./images/whats-next-week.webp, alt: "The week view in What’s next?, showing an example week of classes laid out from Monday to Friday" }
-  - { src: ./images/whats-next-leave-by.webp, alt: "The Next up screen on a phone, showing a physics lecture and the time to leave for it", phone: true }
+  - { src: ./images/whats-next-week.webp, alt: "The week view in What’s next?, showing an example week of classes laid out from Monday to Friday", caption: Week view with an example schedule }
+  - { src: ./images/whats-next-leave-by.webp, alt: "The Next up screen on a phone, showing a physics lecture and the time to leave for it", caption: "Next up on a phone, with the time to leave" }
 ---
 
 ## The estimate behind “leave by”

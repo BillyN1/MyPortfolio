@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import Figures from '../../components/Figures.astro';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
@@ -11,23 +11,21 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
-const cover = data.images.find((i) => !i.phone);
 ---
 
 <Base title={data.title} description={data.summary}>
-  <article>
-    <header class="page-head">
-      <div class="wrap">
-        <h1>{data.title}</h1>
-        <p>{data.summary}</p>
+  <article class="wrap page">
+    <h1>{data.title}</h1>
+    <div class="grid lead">
+      <p class="meta">{data.context}<br />{data.dates}</p>
+      <p>{data.summary}</p>
+      <div>
+        <p class="meta">{data.builtWith}.</p>
         <p class="links">{data.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
       </div>
-    </header>
-    <div class="wrap prose">
-      <p class="meta">{data.context}, {data.dates}. {data.builtWith}.</p>
-      {cover && <Image src={cover.src} alt={cover.alt} widths={[600, 1000, 1600]} sizes="(max-width: 800px) 94vw, 720px" loading="eager" />}
-      <Content />
-      <p class="links"><a href={url('/#projects')}>All projects</a></p>
+      {data.images.length > 0 && <Figures images={data.images} />}
     </div>
+    <div class="prose"><Content /></div>
+    <p class="links back"><a href={url('/#projects')}>All projects</a></p>
   </article>
 </Base>

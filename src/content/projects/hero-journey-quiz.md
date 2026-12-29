@@ -9,5 +9,5 @@ links:
   - { label: Take the quiz, href: "https://billyn1.github.io/RHET105-starwars/" }
   - { label: Code, href: "https://github.com/BillyN1/RHET105-starwars" }
 images:
-  - { src: ./images/hero-journey-quiz.webp, alt: "The quiz’s opening screen: a pixel-art desert at sunset with two suns, under the title Would You Answer the Call?" }
+  - { src: ./images/hero-journey-quiz.webp, alt: "The quiz’s opening screen: a pixel-art desert at sunset with two suns, under the title Would You Answer the Call?", caption: "Opening screen, drawn on canvas" }
 ---
