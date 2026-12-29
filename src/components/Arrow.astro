@@ -1,6 +1,10 @@
 ---
-// The heavy directional arrow of a wayfinding sign, sized to the capital letters beside it.
+// The heavy directional arrow of a wayfinding sign. The square, centred drawing keeps
+// both directions the same size and on the same axis when it is turned.
+interface Props {
+  down?: boolean;
+}
 const { down = false } = Astro.props;
 ---
 
-<svg class:list={['arrow', { down }]} viewBox="0 0 20 16" aria-hidden="true"><path d="M0 6h12.500L8.300 1.800 10.300 0l8.200 8-8.200 8-2-1.800L12.500 10H0z" /></svg>
+<svg class:list={['arrow', { down }]} viewBox="0 0 16 16" aria-hidden="true"><path d="M.700 8h12.600M7.400 2l6 6-6 6" /></svg>

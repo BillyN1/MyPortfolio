@@ -1,9 +1,16 @@
 /*
  * Follows the principles of the NASA Graphics Standards Manual (NHB 1430.2, 1976):
- * one three-column grid, Helvetica in two weights, flush left and ragged right,
+ * one three-column grid, few weights of type, flush left and ragged right,
  * thin rules between subjects, no borders or ornament that carry no information.
  * Colour: black on white, one red used in solid fields or as an accent, one warm gray.
  */
+
+/* Titles: rxnGlyph by Runze Ni, after the date stamps of film cameras. SIL OFL 1.1. */
+@font-face {
+  font-family: 'rxnGlyph Dot';
+  src: url('../fonts/rxnGlyphDot-Regular.woff2') format('woff2');
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --red: #c8192e;
@@ -16,14 +23,17 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--black); font: var(--light) 17px/1.400 'Helvetica Neue', 'Inter Variable', Arial, sans-serif; font-optical-sizing: auto; overflow-x: clip; }
+body { margin: 0; background: #fff; color: var(--black); font: var(--light) 17px/1.400 'KMR Apparat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: clip; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
-h1, h2, h3, strong, th { font-weight: var(--bold); }
+strong, th { font-weight: var(--bold); }
+h1, h2, h3, .affiliation { font-family: 'rxnGlyph Dot', 'KMR Apparat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 400; word-spacing: -.250em; }
+/* Slightly larger dots, so the matrix still reads as black at small sizes. */
+h2, h3 { -webkit-text-stroke: .022em currentColor; }
 h1, h2, h3 { text-wrap: balance; }
-h1 { font-size: clamp(3rem, 8.500vw, 6.750rem); line-height: .95; letter-spacing: -.045em; }
-h2 { font-size: 1.750rem; line-height: 1.100; letter-spacing: -.025em; }
-h3 { font-size: 1.125rem; line-height: 1.250; letter-spacing: -.01em; }
+h1 { font-size: clamp(3rem, 8.500vw, 6.750rem); line-height: .95; }
+h2 { font-size: 1.750rem; line-height: 1.100; }
+h3 { font-size: 1.125rem; line-height: 1.250; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { color: var(--red); }
@@ -53,8 +63,7 @@ a:hover { color: var(--red); }
 .top nav { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 40px); }
 
 .hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
-.hero h1 { margin-left: -.05em; }
-.affiliation { margin-top: .350em; font-size: clamp(1.700rem, 4.200vw, 3.250rem); line-height: 1.050; letter-spacing: -.04em; font-weight: 300; }
+.affiliation { margin-top: .350em; font-size: clamp(1.700rem, 4.200vw, 3.250rem); line-height: 1.050; }
 .affiliation span { display: block; }
 .hero .grid { margin-top: clamp(44px, 8vw, 104px); align-items: start; }
 .intro { grid-column: 1 / 3; font-size: clamp(1.200rem, 1.900vw, 1.500rem); line-height: 1.300; letter-spacing: -.012em; max-width: 30em; }
@@ -64,7 +73,7 @@ a:hover { color: var(--red); }
 .sign li + li { border-top: 1px solid #fff; }
 .sign a { display: flex; align-items: center; gap: .500em; min-height: 56px; padding: 8px 16px; font-size: 1.250rem; font-weight: var(--bold); letter-spacing: -.01em; text-decoration: none; }
 .sign a:hover { background: var(--red); color: #fff; }
-.arrow { flex: none; height: .800em; width: auto; fill: currentColor; }
+.arrow { flex: none; width: .900em; height: .900em; fill: none; stroke: currentColor; stroke-width: 2.800; }
 .down { transform: rotate(90deg); }
 
 main > section:not(.hero, .page) { padding-bottom: clamp(56px, 8vw, 110px); }
@@ -73,13 +82,13 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
 .project + .project, .row { border-top: 1px solid var(--black); }
 .project:last-child { padding-bottom: 0; }
 .project .meta { margin-top: 4px; }
-.project h3 { font-size: 1.375rem; line-height: 1.150; letter-spacing: -.02em; }
+.project h3 { font-size: 1.375rem; line-height: 1.150; }
 .project .links { margin-top: 8px; }
 .captions { display: grid; gap: .500em; align-content: start; }
 .figures { grid-column: 2 / 4; display: flex; gap: 12px; }
 .figures img { width: 100%; outline: 1px solid var(--black); outline-offset: -1px; }
 .project .captions, .project .figures { margin-top: 12px; }
-#research h3 { margin-bottom: .700em; font-size: 1.375rem; letter-spacing: -.02em; }
+#research h3 { margin-bottom: .700em; font-size: 1.375rem; }
 .row { padding-block: 14px 24px; }
 
 /* Rows are worked out at build time (src/lib/rows.ts) and always end flush; nothing is cropped. */
@@ -98,12 +107,12 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
 .viewer :focus-visible { outline-color: #fff; }
 
 .page { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
-.page h1 { font-size: clamp(2.400rem, 6vw, 4.750rem); line-height: 1; margin: 0 0 clamp(32px, 5vw, 64px) -.04em; max-width: 14em; }
+.page h1 { font-size: clamp(2.400rem, 6vw, 4.750rem); line-height: 1; margin-bottom: clamp(32px, 5vw, 64px); max-width: 14em; }
 .lead { border-top: 4px solid var(--black); padding-top: 14px; }
 .lead .figures, .lead .captions { margin-top: 24px; }
 .prose { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: clamp(40px, 6vw, 72px); }
 .prose > * { grid-column: 2 / 4; margin-bottom: 1em; }
-.prose > h2 { grid-column: 1; padding-top: 14px; font-size: 1.125rem; line-height: 1.250; letter-spacing: -.01em; }
+.prose > h2 { grid-column: 1; padding-top: 14px; font-size: 1.125rem; line-height: 1.250; }
 .prose > h2::before { content: ''; position: absolute; inset-inline: 0; margin-top: -14px; border-top: 1px solid var(--black); }
 .prose > h2 + * { padding-top: 14px; }
 .prose > :not(h2):has(+ h2) { margin-bottom: 40px; }
@@ -114,7 +123,7 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
 
 /* Directory: red heading over a black panel. */
 .foot-title { background: var(--red); color: #fff; padding-block: 26px 18px; }
-.foot-title h2 { font-size: clamp(2.200rem, 5vw, 3.750rem); line-height: 1; letter-spacing: -.04em; }
+.foot-title h2 { font-size: clamp(2.200rem, 5vw, 3.750rem); line-height: 1; }
 .foot-body { background: var(--black); color: #fff; padding-block: 28px clamp(56px, 8vw, 100px); }
 .foot-body a:hover { color: #fff; text-decoration-thickness: 3px; }
 .foot-body .small { order: 3; grid-column: 1; grid-row: 1; }
