@@ -1,0 +1,16 @@
+---
+import Directory from '../components/Directory.astro';
+import Base from '../layouts/Base.astro';
+import { profile } from '../lib/profile';
+---
+
+<Base title="Contact" description="How to reach Runzi Ni." contact={false}>
+  <div class="masthead"><div class="wrap"><h1 class="page-title">Contact</h1></div></div>
+  <section class="wrap">
+    <h2>{profile.lookingFor.title}</h2>
+    <div class="grid">
+      <p class="intro">{profile.lookingFor.text}</p>
+      <Directory />
+    </div>
+  </section>
+</Base>

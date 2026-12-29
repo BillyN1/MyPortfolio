@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../lib/profile';
+---
+
+<Base title="Research" description="Research experience and education of Runzi Ni.">
+  <div class="masthead"><div class="wrap"><h1 class="page-title">Research</h1></div></div>
+  <section class="wrap" id="research">
+    <h2>Research Experience</h2>
+    {profile.research.map((r) => (
+      <article class="grid entry">
+        <div>
+          <h3>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h3>
+          <p class="meta">{r.role}<br />{r.dates}</p>
+        </div>
+        <ul class="plain wide">{r.points.map((p) => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" id="education">
+    <h2>Education</h2>
+    {profile.education.map((e) => (
+      <article class="grid entry">
+        <div>
+          <h3>{e.name}</h3>
+          <p class="meta">{e.details.map((line) => <span class="line">{line}</span>)}</p>
+        </div>
+        {e.lists.map((l) => <p><strong class="line">{l.label}</strong>{l.text}</p>)}
+      </article>
+    ))}
+  </section>
+</Base>

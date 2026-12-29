@@ -2,8 +2,8 @@
  * Follows the principles of the NASA Graphics Standards Manual (NHB 1430.2, 1976):
  * one three-column grid, few weights of type, flush left and ragged right,
  * thin rules between subjects, no borders or ornament that carry no information.
- * Colour: white on black, the blue of the manual’s aircraft stripe, one warm gray. Titles
- * glow orange like the date stamp of a film camera.
+ * Colour: one ground, one ink, one warm gray and one of the manual’s blues. Titles glow orange
+ * like the date stamp of a film camera.
  */
 
 /* Titles: rxnGlyph Mesa by Runze Ni, after the date stamps of film cameras. SIL OFL 1.1.
@@ -14,38 +14,58 @@
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --blue: #0c47b9;
-  --orange: #fba12c;
-  --ground: #0f0f0f;
-  --ink: #f5f4f0;
-  --gray-text: #a8a69a;
   --light: 350;
   --bold: 700;
   --gap: clamp(18px, 2.200vw, 28px);
 }
+/* Dark is the default. The blue is the manual’s blazer. */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --blue: #134789;
+  --ground: #0f0f0f;
+  --ink: #f5f4f0;
+  --gray-text: #a8a69a;
+  --blank: #2a2926;
+  --title: #fba12c;
+  --title-glow: 0 0 .030em #f26a00, 0 0 .090em #e85500, 0 0 .200em #d84a0099, 0 0 .450em #c8400055;
+  --label: #fba12c;
+  --label-glow: 0 0 .220em #f26a0099, 0 0 .650em #e8550077;
+}
+/* Light takes the blue of the manual’s aircraft, and deeper oranges that stay readable on white. */
+:root[data-mode='light'] {
+  color-scheme: light;
+  --blue: #0c47b9;
+  --ground: #ffffff;
+  --ink: #111111;
+  --gray-text: #66645a;
+  --blank: #e4e3df;
+  --title: #e35600;
+  --title-glow: 0 0 .100em #ff8a0077, 0 0 .350em #ff8a0066;
+  --label: #bd4600;
+  --label-glow: 0 0 .300em #ff8a0055, 0 0 .800em #ff8a0055;
+}
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: var(--light) 17px/1.400 'KMR Apparat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: clip; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: var(--light) 17px/1.400 'KMR Apparat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: clip; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
+main { flex: 1; }
 strong, th { font-weight: var(--bold); }
-h1, h2, h3 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; font-weight: 400; word-spacing: -.250em; }
+h1, h2 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; word-spacing: -.250em; color: var(--title); text-shadow: var(--title-glow); text-wrap: balance; }
 /* The stroke is the letters' own colour. It grows each square and narrows its round hole, so
-   that small titles stay solid. The glow is all shadow, and fills the hole a shade deeper. */
-h1, h2, h3 { -webkit-text-stroke: .020em currentColor; }
-h1, footer h2 { -webkit-text-stroke-width: .014em; }
-/* Lit on black, as on film. */
-h1, h2, h3 { color: var(--orange); text-shadow: 0 0 .030em #f26a00, 0 0 .090em #e85500, 0 0 .200em #d84a0099, 0 0 .450em #c8400055; }
-/* Each letter carries half a cell of space on its left. Take it back, to sit flush with the text. */
-h1, h2, h3 { text-wrap: balance; text-indent: -.070em; }
+   that small titles stay solid. Each letter also carries half a cell of space on its left; the
+   indent takes it back, to sit flush with the text. */
+h1, h2 { -webkit-text-stroke: .020em currentColor; text-indent: -.070em; }
+h1 { -webkit-text-stroke-width: .014em; }
+/* Names of single items: the text face, lit the same way. */
+h3, .label, .prose > h2 { font-family: inherit; font-weight: var(--bold); word-spacing: normal; letter-spacing: -.01em; -webkit-text-stroke: 0; text-indent: 0; color: var(--label); text-shadow: var(--label-glow); text-wrap: balance; }
 h1 { font-size: clamp(3rem, 8.500vw, 6.750rem); line-height: .95; }
 h2 { font-size: 1.750rem; line-height: 1.100; }
 h3 { font-size: 1.125rem; line-height: 1.250; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { color: var(--orange); }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+a:hover { color: var(--label); }
+:focus-visible { outline: 3px solid var(--label); outline-offset: 3px; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(4vw, 18px); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gap); }
 .wide { grid-column: 2 / 4; }
@@ -53,7 +73,7 @@ a:hover { color: var(--orange); }
 .small, .captions { font-size: .8125rem; line-height: 1.400; }
 .intro span, .line { display: block; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: 12px; top: -80px; background: var(--ground); color: #fff; padding: 12px 18px; z-index: 5; }
+.skip { position: absolute; left: 12px; top: -80px; background: var(--ground); color: var(--ink); padding: 12px 18px; z-index: 5; }
 .skip:focus { top: 12px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--bold); }
@@ -61,12 +81,18 @@ a:hover { color: var(--orange); }
 
 /* Site sign: white type on a blue field. */
 .top { background: var(--blue); color: #fff; }
-.top .grid { align-items: center; padding-block: 10px; gap: 0 var(--gap); }
+.top .grid { position: relative; align-items: center; padding-block: 10px; gap: 0 var(--gap); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top a:hover { color: #fff; text-decoration: underline; }
-.top :focus-visible, footer :focus-visible { outline-color: #fff; }
+.top [aria-current] { font-weight: var(--bold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .350em; }
+.top :focus-visible { outline-color: #fff; }
 .home { font-weight: var(--bold); font-size: 1.125rem; letter-spacing: -.01em; }
-.top nav { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 40px); }
+.top nav { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.600vw, 36px); padding-right: 56px; }
+/* Mode switch: a half filled disc, turned to show which half is lit. */
+.mode { position: absolute; right: max(4vw, 18px); top: 10px; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mode svg { width: 20px; height: 20px; fill: currentColor; }
+.mode circle { fill: none; stroke: currentColor; stroke-width: 2; }
+[data-mode='light'] .mode svg { transform: rotate(180deg); }
 
 .masthead { padding-block: clamp(36px, 6vw, 80px) clamp(28px, 4vw, 52px); }
 
@@ -82,12 +108,13 @@ a:hover { color: var(--orange); }
 .down { transform: rotate(90deg); }
 
 main > section:not(.hero, .page) { padding-bottom: clamp(56px, 8vw, 110px); }
+.ruled > :first-child { border-top: 4px solid var(--ink); }
 section > h2 { border-top: 4px solid var(--ink); padding-block: 14px clamp(24px, 3.500vw, 40px); }
 .project { padding-block: 16px clamp(36px, 5vw, 64px); }
 .project + .project, .entry + .entry { border-top: 1px solid var(--ink); }
 .project:last-child { padding-bottom: 0; }
 .project .meta, .entry .meta { margin-top: 4px; }
-.project h3 { font-size: 1.375rem; line-height: 1.150; }
+.project .label { font-size: 1.375rem; line-height: 1.150; letter-spacing: -.02em; }
 .project-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--bold); overflow-wrap: anywhere; }
 .project-links { margin-top: -10px; }
 .captions { display: grid; gap: .500em; align-content: start; }
@@ -101,15 +128,14 @@ section > h2 { border-top: 4px solid var(--ink); padding-block: 14px clamp(24px,
 .gallery { --gap: 6px; display: flex; flex-wrap: wrap; gap: var(--gap); }
 .gallery li { width: var(--wide); }
 .gallery a { display: block; }
-.gallery img { width: 100%; aspect-ratio: var(--r); background: #2a2926; }
-.gallery + .viewer + .links { margin-top: 10px; }
-.viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; background: var(--ground); color: #fff; }
+.gallery img { width: 100%; aspect-ratio: var(--r); background: var(--blank); }
+.viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; background: #0f0f0f; color: #fff; }
 .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
 .viewer figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; margin: 0; min-height: 0; }
 .viewer img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .viewer-controls { display: flex; gap: 1px; }
-.viewer button { min-height: 44px; padding: 0 18px; border: 0; background: var(--ground); color: var(--ink); font: inherit; font-weight: var(--bold); cursor: pointer; }
-.viewer button:hover { background: var(--orange); }
+.viewer button { min-height: 44px; padding: 0 18px; border: 0; background: #f5f4f0; color: #0f0f0f; font: inherit; font-weight: var(--bold); cursor: pointer; }
+.viewer button:hover { background: #fba12c; }
 .viewer :focus-visible { outline-color: #fff; }
 
 .page { padding-bottom: clamp(56px, 8vw, 110px); }
@@ -127,16 +153,14 @@ section > h2 { border-top: 4px solid var(--ink); padding-block: 14px clamp(24px,
 .prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
 .back { border-top: 1px solid var(--ink); padding-top: 6px; margin-top: 40px; }
 
-/* Directory, under the blue and white stripes of the manual’s aircraft. */
+/* Closing block, under the blue and white stripes of the manual’s aircraft. */
 footer::before { content: ''; display: block; height: 24px; background: linear-gradient(var(--blue) 18px, #fff 18px); }
-.foot-title { padding-block: clamp(32px, 5vw, 60px) 18px; }
-.foot-title h2 { font-size: clamp(2.200rem, 5vw, 3.750rem); line-height: 1; }
-.foot-body { padding-block: 28px clamp(56px, 8vw, 100px); }
-.foot-body .small { order: 3; grid-column: 1; grid-row: 1; }
-.directory li { border-bottom: 1px solid #fff; }
-.directory li:first-child { border-top: 1px solid #fff; }
+footer h2 { padding-block: clamp(28px, 4vw, 44px) 18px; }
+.wide-start { grid-column: 1 / 3; max-width: 34em; }
+footer .small { padding-block: clamp(32px, 5vw, 56px) 28px; }
+.directory { margin-top: -12px; }
+.directory li + li { border-top: 1px solid var(--ink); }
 .directory a { display: flex; align-items: center; gap: .500em; min-height: 48px; font-weight: var(--bold); text-decoration: none; overflow-wrap: anywhere; }
-.directory a:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
   .gallery li { width: var(--medium); }
@@ -144,7 +168,9 @@ footer::before { content: ''; display: block; height: 24px; background: linear-g
 @media (max-width: 760px) {
   .grid, .prose { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .prose { gap: 0; }
-  .wide, .intro, .figures, .top nav, .prose > *, .prose > h2 { grid-column: 1; }
+  .wide, .wide-start, .intro, .figures, .top nav, .prose > *, .prose > h2 { grid-column: 1; }
+  .top nav { padding-right: 0; justify-content: space-between; gap: 0 12px; }
+  .directory { margin-top: 0; }
   .top .grid { gap: 0; }
   .figures { order: 1; }
   .captions { order: 2; }
@@ -152,13 +178,13 @@ footer::before { content: ''; display: block; height: 24px; background: linear-g
   .prose > h2 { margin-bottom: 4px; }
   .prose > h2 + * { padding-top: 0; }
   .project-links, .sign { margin-top: 0; }
-  .foot-body .small { grid-row: auto; margin-top: 24px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .top nav { font-size: .875rem; }
   .gallery { --gap: 4px; }
   .gallery li { width: var(--narrow); }
 }
 @media print {
-  .top nav, .viewer { display: none; }
+  .top nav, .mode, .viewer { display: none; }
 }

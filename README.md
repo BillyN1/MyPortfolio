@@ -4,7 +4,7 @@ A static personal site: projects, research, coursework and film photography. Bui
 
 ## Design
 
-The layout follows the principles of the 1976 NASA Graphics Standards Manual (NHB 1430.2): one three-column grid, type set flush left, thin rules between subjects, and white on black with the blue of the manual’s aircraft stripe. Titles are set in [rxnGlyph](https://github.com/runzeni/rxnGlyph) by Runze Ni (SIL OFL 1.1), modelled on the date stamps of film cameras, with [Monocraft](https://github.com/IdreesInc/Monocraft) (SIL OFL 1.1) as the fallback. The site uses none of NASA’s logos and has no connection to the agency.
+The layout follows the principles of the 1976 NASA Graphics Standards Manual (NHB 1430.2): one three-column grid, type set flush left, thin rules between subjects, and one of the manual’s blues. The site opens in dark mode, and a switch in the header changes to light. Titles are set in [rxnGlyph](https://github.com/runzeni/rxnGlyph) by Runze Ni (SIL OFL 1.1), modelled on the date stamps of film cameras, with [Monocraft](https://github.com/IdreesInc/Monocraft) (SIL OFL 1.1) as the fallback. The site uses none of NASA’s logos and has no connection to the agency.
 
 ## Run it
 

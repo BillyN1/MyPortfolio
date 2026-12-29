@@ -11,7 +11,6 @@ const caption = z.object({
   camera: z.string().default(''),
   film: z.string().default(''),
   order: z.number().default(1000),
-  featured: z.boolean().default(false),
 });
 
 const captions = z
@@ -48,6 +47,3 @@ export const life = collect(
   import.meta.glob('../photos/life/*.{jpg,jpeg,png,webp,avif}', { eager: true }) as Files,
   'Photograph',
 );
-
-/** Pictures for the home page: the featured ones, or the first six. */
-export const featured = (film.some((p) => p.featured) ? film.filter((p) => p.featured) : film).slice(0, 6);

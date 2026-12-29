@@ -1,0 +1,18 @@
+---
+import Arrow from './Arrow.astro';
+import { profile } from '../lib/profile';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Only the address, for the home page, which already links to the rest. */
+  short?: boolean;
+}
+const { short = false } = Astro.props;
+---
+
+<ul class="directory">
+  {profile.email && <li><a href={`mailto:${profile.email}`}><Arrow />{profile.email}</a></li>}
+  {!short && profile.resume && <li><a href={url(profile.resume)} target="_blank" rel="noopener"><Arrow />Résumé (PDF)</a></li>}
+  {profile.linkedin && <li><a href={profile.linkedin}><Arrow />LinkedIn</a></li>}
+  {!short && profile.github && <li><a href={profile.github}><Arrow />GitHub</a></li>}
+</ul>

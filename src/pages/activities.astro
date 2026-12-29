@@ -1,0 +1,33 @@
+---
+import Gallery from '../components/Gallery.astro';
+import Base from '../layouts/Base.astro';
+import { life } from '../lib/photos';
+import { profile } from '../lib/profile';
+---
+
+<Base title="Activities" description="Leadership, activities, skills and interests of Runzi Ni.">
+  <div class="masthead"><div class="wrap"><h1 class="page-title">Activities</h1></div></div>
+  <section class="wrap" id="activities">
+    <h2>Leadership &amp; Activities</h2>
+    {profile.activities.map((a) => (
+      <article class="grid entry">
+        <div>
+          <h3>{a.name.replaceAll('-', '\u2011')}</h3>
+          <p class="meta">{a.dates}</p>
+        </div>
+        <ul class="plain wide">{a.points.map((p) => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" id="skills">
+    <h2>Skills &amp; Interests</h2>
+    {profile.skills.map((s) => (
+      <div class="grid entry">
+        <h3>{s.label}</h3>
+        <p class="wide">{s.text}</p>
+      </div>
+    ))}
+    {life.length > 0 && <Gallery photos={life} label="Photographs of my interests" />}
+  </section>
+</Base>
