@@ -2,8 +2,8 @@
  * Follows the principles of the NASA Graphics Standards Manual (NHB 1430.2, 1976):
  * one three-column grid, few weights of type, flush left and ragged right,
  * thin rules between subjects, no borders or ornament that carry no information.
- * Colour: black on white, the manual’s deep blue in solid fields, one warm gray. Titles glow
- * amber like the date stamp of a film camera.
+ * Colour: black on white, the blue of the manual’s aircraft stripe, one warm gray. Titles
+ * glow orange like the date stamp of a film camera.
  */
 
 /* Titles: rxnGlyph Mesa by Runze Ni, after the date stamps of film cameras. SIL OFL 1.1.
@@ -15,10 +15,7 @@
 }
 :root {
   color-scheme: light;
-  --blue: #1b3f7d;
-  --amber: #ffd045;
-  --amber-edge: #f5a623;
-  --amber-ink: #a34a00;
+  --blue: #0c47b9;
   --black: #111111;
   --gray: #7c7a6c;
   --gray-text: #66645a;
@@ -33,14 +30,18 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
 strong, th { font-weight: var(--bold); }
 h1, h2, h3 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; font-weight: 400; word-spacing: -.250em; }
-/* The stroke grows each square and narrows its round hole, so that small titles stay solid. */
-h1, h2, h3 { -webkit-text-stroke: .020em; }
-h1 { -webkit-text-stroke-width: .014em; }
-/* Lit on a dark field: a yellow core, an orange edge and a soft halo. */
-h1, h2 { color: var(--amber); -webkit-text-stroke-color: var(--amber-edge); text-shadow: 0 0 .060em #ff9d00cc, 0 0 .220em #ff8a0099, 0 0 .500em #ff7a0055; }
-/* On white, a deeper amber that stays readable, with the same halo. */
-h3, .prose > h2 { color: var(--amber-ink); -webkit-text-stroke-color: currentColor; text-shadow: 0 0 .160em #ffb00066, 0 0 .450em #ffb80077; }
-h1, h2, h3 { text-wrap: balance; }
+/* The stroke is the letters' own colour. It grows each square and narrows its round hole, so
+   that small titles stay solid. The glow is all shadow, and fills the hole a shade deeper. */
+h1, h2, h3 { -webkit-text-stroke: .020em currentColor; }
+h1, footer h2 { -webkit-text-stroke-width: .014em; }
+/* Lit on black, as on film. */
+footer h2 { color: #fba12c; text-shadow: 0 0 .030em #f26a00, 0 0 .090em #e85500, 0 0 .200em #d84a0099, 0 0 .450em #c8400055; }
+h1 { color: #e66400; text-shadow: 0 0 .030em #e25a00, 0 0 .120em #ff8a0077, 0 0 .320em #ff8a0066; }
+/* On white, smaller titles need a deeper orange to stay readable. */
+main h2 { color: #e35600; text-shadow: 0 0 .100em #ff8a0077, 0 0 .350em #ff8a0066; }
+h3, main .prose > h2 { color: #bd4600; text-shadow: 0 0 .160em #ff8a0055, 0 0 .450em #ff8a0066; }
+/* Each letter carries half a cell of space on its left. Take it back, to sit flush with the text. */
+h1, h2, h3 { text-wrap: balance; text-indent: -.070em; }
 h1 { font-size: clamp(3rem, 8.500vw, 6.750rem); line-height: .95; }
 h2 { font-size: 1.750rem; line-height: 1.100; }
 h3 { font-size: 1.125rem; line-height: 1.250; }
@@ -61,7 +62,7 @@ a:hover { color: var(--blue); }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--bold); }
 .plain { display: grid; gap: .700em; align-content: start; }
 
-/* Site sign: white type on a deep blue field, which runs on behind the page title. */
+/* Site sign: white type on a blue field. */
 .top { background: var(--blue); color: #fff; }
 .top .grid { align-items: center; padding-block: 10px; gap: 0 var(--gap); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -70,9 +71,9 @@ a:hover { color: var(--blue); }
 .home { font-weight: var(--bold); font-size: 1.125rem; letter-spacing: -.01em; }
 .top nav { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 40px); }
 
-.masthead { background: var(--blue); padding-block: clamp(28px, 5vw, 64px) clamp(32px, 5.500vw, 72px); }
+.masthead { padding-block: clamp(36px, 6vw, 80px) clamp(28px, 4vw, 52px); }
 
-.hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
+.hero { padding-bottom: clamp(56px, 8vw, 110px); }
 .hero .grid { align-items: start; }
 .intro { grid-column: 1 / 3; font-size: clamp(1.200rem, 1.900vw, 1.500rem); line-height: 1.300; letter-spacing: -.012em; max-width: 30em; }
 
@@ -85,7 +86,7 @@ a:hover { color: var(--blue); }
 .down { transform: rotate(90deg); }
 
 main > section:not(.hero, .page) { padding-bottom: clamp(56px, 8vw, 110px); }
-section > h2 { background: var(--black); padding: 14px 16px 12px; margin-bottom: clamp(20px, 3vw, 32px); }
+section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(24px, 3.500vw, 40px); }
 .project { padding-block: 16px clamp(36px, 5vw, 64px); }
 .project + .project, .entry + .entry { border-top: 1px solid var(--black); }
 .project:last-child { padding-bottom: 0; }
@@ -115,7 +116,8 @@ section > h2 { background: var(--black); padding: 14px 16px 12px; margin-bottom:
 .viewer button:hover { background: var(--blue); color: #fff; }
 .viewer :focus-visible { outline-color: #fff; }
 
-.page { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
+.page { padding-bottom: clamp(56px, 8vw, 110px); }
+.lead { border-top: 4px solid var(--black); padding-top: 14px; }
 .page-title { font-size: clamp(2.400rem, 6vw, 4.750rem); line-height: 1; max-width: 14em; }
 .lead .figures, .lead .captions { margin-top: 24px; }
 .prose { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: clamp(40px, 6vw, 72px); }
@@ -129,8 +131,9 @@ section > h2 { background: var(--black); padding: 14px 16px 12px; margin-bottom:
 .prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--black); vertical-align: top; }
 .back { border-top: 1px solid var(--black); padding-top: 6px; margin-top: 40px; }
 
-/* Directory: blue heading over a black panel. */
-.foot-title { background: var(--blue); color: #fff; padding-block: 26px 18px; }
+/* Directory: white type on black, under the blue and white stripes of the manual’s aircraft. */
+footer { border-top: 18px solid var(--blue); }
+.foot-title { background: var(--black); color: #fff; margin-top: 6px; padding-block: clamp(32px, 5vw, 60px) 18px; }
 .foot-title h2 { font-size: clamp(2.200rem, 5vw, 3.750rem); line-height: 1; }
 .foot-body { background: var(--black); color: #fff; padding-block: 28px clamp(56px, 8vw, 100px); }
 .foot-body a:hover { color: #fff; text-decoration-thickness: 3px; }
