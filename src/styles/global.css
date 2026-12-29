@@ -2,7 +2,8 @@
  * Follows the principles of the NASA Graphics Standards Manual (NHB 1430.2, 1976):
  * one three-column grid, few weights of type, flush left and ragged right,
  * thin rules between subjects, no borders or ornament that carry no information.
- * Colour: black on white, one red used in solid fields or as an accent, one warm gray.
+ * Colour: black on white, the manual’s deep blue in solid fields, one warm gray. Titles glow
+ * amber like the date stamp of a film camera.
  */
 
 /* Titles: rxnGlyph Mesa by Runze Ni, after the date stamps of film cameras. SIL OFL 1.1.
@@ -14,7 +15,10 @@
 }
 :root {
   color-scheme: light;
-  --red: #c8192e;
+  --blue: #1b3f7d;
+  --amber: #ffd045;
+  --amber-edge: #f5a623;
+  --amber-ink: #a34a00;
   --black: #111111;
   --gray: #7c7a6c;
   --gray-text: #66645a;
@@ -28,25 +32,28 @@ body { margin: 0; background: #fff; color: var(--black); font: var(--light) 17px
 h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
 strong, th { font-weight: var(--bold); }
-h1, h2, h3, .affiliation { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; font-weight: 400; word-spacing: -.250em; }
-/* The stroke grows each square and narrows its round hole. The smaller the title, the more
-   it needs, so that the letters read as solid black. */
-h1 { -webkit-text-stroke: .006em currentColor; }
-.affiliation, .page h1, .foot-title h2 { -webkit-text-stroke: .012em currentColor; }
-h2, h3 { -webkit-text-stroke: .020em currentColor; }
+h1, h2, h3 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; font-weight: 400; word-spacing: -.250em; }
+/* The stroke grows each square and narrows its round hole, so that small titles stay solid. */
+h1, h2, h3 { -webkit-text-stroke: .020em; }
+h1 { -webkit-text-stroke-width: .014em; }
+/* Lit on a dark field: a yellow core, an orange edge and a soft halo. */
+h1, h2 { color: var(--amber); -webkit-text-stroke-color: var(--amber-edge); text-shadow: 0 0 .060em #ff9d00cc, 0 0 .220em #ff8a0099, 0 0 .500em #ff7a0055; }
+/* On white, a deeper amber that stays readable, with the same halo. */
+h3, .prose > h2 { color: var(--amber-ink); -webkit-text-stroke-color: currentColor; text-shadow: 0 0 .160em #ffb00066, 0 0 .450em #ffb80077; }
 h1, h2, h3 { text-wrap: balance; }
 h1 { font-size: clamp(3rem, 8.500vw, 6.750rem); line-height: .95; }
 h2 { font-size: 1.750rem; line-height: 1.100; }
 h3 { font-size: 1.125rem; line-height: 1.250; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { color: var(--red); }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(4vw, 18px); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gap); }
 .wide { grid-column: 2 / 4; }
 .meta { color: var(--gray-text); }
 .small, .captions { font-size: .8125rem; line-height: 1.400; }
+.intro span, .line { display: block; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; background: var(--black); color: #fff; padding: 12px 18px; z-index: 5; }
 .skip:focus { top: 12px; }
@@ -54,8 +61,8 @@ a:hover { color: var(--red); }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--bold); }
 .plain { display: grid; gap: .700em; align-content: start; }
 
-/* Site sign: white type on a red field. */
-.top { background: var(--red); color: #fff; }
+/* Site sign: white type on a deep blue field, which runs on behind the page title. */
+.top { background: var(--blue); color: #fff; }
 .top .grid { align-items: center; padding-block: 10px; gap: 0 var(--gap); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top a:hover { color: #fff; text-decoration: underline; }
@@ -63,22 +70,22 @@ a:hover { color: var(--red); }
 .home { font-weight: var(--bold); font-size: 1.125rem; letter-spacing: -.01em; }
 .top nav { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 40px); }
 
+.masthead { background: var(--blue); padding-block: clamp(28px, 5vw, 64px) clamp(32px, 5.500vw, 72px); }
+
 .hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
-.affiliation { margin-top: .350em; font-size: clamp(1.700rem, 4.200vw, 3.250rem); line-height: 1.050; }
-.affiliation span, .intro span, .line { display: block; }
-.hero .grid { margin-top: clamp(44px, 8vw, 104px); align-items: start; }
+.hero .grid { align-items: start; }
 .intro { grid-column: 1 / 3; font-size: clamp(1.200rem, 1.900vw, 1.500rem); line-height: 1.300; letter-spacing: -.012em; max-width: 30em; }
 
 /* Directional sign: white type and arrows on black, one message to a panel. */
 .sign { background: var(--black); color: #fff; }
 .sign li + li { border-top: 1px solid #fff; }
 .sign a { display: flex; align-items: center; gap: .500em; min-height: 56px; padding: 8px 16px; font-size: 1.250rem; font-weight: var(--bold); letter-spacing: -.01em; text-decoration: none; }
-.sign a:hover { background: var(--red); color: #fff; }
+.sign a:hover { background: var(--blue); color: #fff; }
 .arrow { flex: none; width: .900em; height: .900em; fill: none; stroke: currentColor; stroke-width: 2.800; }
 .down { transform: rotate(90deg); }
 
 main > section:not(.hero, .page) { padding-bottom: clamp(56px, 8vw, 110px); }
-section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28px, 4vw, 48px); }
+section > h2 { background: var(--black); padding: 14px 16px 12px; margin-bottom: clamp(20px, 3vw, 32px); }
 .project { padding-block: 16px clamp(36px, 5vw, 64px); }
 .project + .project, .entry + .entry { border-top: 1px solid var(--black); }
 .project:last-child { padding-bottom: 0; }
@@ -105,12 +112,11 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
 .viewer img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .viewer-controls { display: flex; gap: 1px; }
 .viewer button { min-height: 44px; padding: 0 18px; border: 0; background: #fff; color: var(--black); font: inherit; font-weight: var(--bold); cursor: pointer; }
-.viewer button:hover { background: var(--red); color: #fff; }
+.viewer button:hover { background: var(--blue); color: #fff; }
 .viewer :focus-visible { outline-color: #fff; }
 
 .page { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 110px); }
-.page h1 { font-size: clamp(2.400rem, 6vw, 4.750rem); line-height: 1; margin-bottom: clamp(32px, 5vw, 64px); max-width: 14em; }
-.lead { border-top: 4px solid var(--black); padding-top: 14px; }
+.page-title { font-size: clamp(2.400rem, 6vw, 4.750rem); line-height: 1; max-width: 14em; }
 .lead .figures, .lead .captions { margin-top: 24px; }
 .prose { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: clamp(40px, 6vw, 72px); }
 .prose > * { grid-column: 2 / 4; margin-bottom: 1em; }
@@ -123,8 +129,8 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
 .prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--black); vertical-align: top; }
 .back { border-top: 1px solid var(--black); padding-top: 6px; margin-top: 40px; }
 
-/* Directory: red heading over a black panel. */
-.foot-title { background: var(--red); color: #fff; padding-block: 26px 18px; }
+/* Directory: blue heading over a black panel. */
+.foot-title { background: var(--blue); color: #fff; padding-block: 26px 18px; }
 .foot-title h2 { font-size: clamp(2.200rem, 5vw, 3.750rem); line-height: 1; }
 .foot-body { background: var(--black); color: #fff; padding-block: 28px clamp(56px, 8vw, 100px); }
 .foot-body a:hover { color: #fff; text-decoration-thickness: 3px; }
@@ -138,8 +144,6 @@ section > h2 { border-top: 4px solid var(--black); padding-block: 14px clamp(28p
   .gallery li { width: var(--medium); }
 }
 @media (max-width: 760px) {
-  h1 { -webkit-text-stroke-width: .012em; }
-  .affiliation { -webkit-text-stroke-width: .020em; }
   .grid, .prose { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .prose { gap: 0; }
   .wide, .intro, .figures, .top nav, .prose > *, .prose > h2 { grid-column: 1; }

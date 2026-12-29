@@ -8,7 +8,6 @@ const labelled = z.object({ label: z.string(), text: z.string() });
 
 const schema = z.object({
   name: z.string(),
-  affiliation: z.array(z.string()),
   intro: z.array(z.string()),
   description: z.string(),
   email: text,

@@ -12,9 +12,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <Base>
+  <div class="masthead"><div class="wrap"><h1>{profile.name}</h1></div></div>
   <section class="wrap hero">
-    <h1>{profile.name}</h1>
-    <p class="affiliation">{profile.affiliation.map((line) => <span>{line}</span>)}</p>
     <div class="grid">
       <p class="intro">{profile.intro.map((line) => <span>{line}</span>)}</p>
       <ul class="sign">

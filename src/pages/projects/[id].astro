@@ -14,8 +14,8 @@ const { Content } = await render(project);
 ---
 
 <Base title={data.title} description={`${data.title}, a project by Runzi Ni.`}>
+  <div class="masthead"><div class="wrap"><h1 class="page-title">{data.title}</h1></div></div>
   <article class="wrap page">
-    <h1>{data.title}</h1>
     <div class="grid lead">
       <p class="meta">{data.context}<br />{data.dates}</p>
       <ul class="plain">{data.points.map((p) => <li>{p}</li>)}</ul>

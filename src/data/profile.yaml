@@ -3,9 +3,6 @@
 # A field left empty is simply not shown.
 
 name: Runzi Ni # resume
-affiliation: # resume
-  - University of Illinois
-  - Urbana-Champaign
 intro:
   - Undergraduate, Division of Exploratory Studies # resume
   - Expected May 2030 # resume
