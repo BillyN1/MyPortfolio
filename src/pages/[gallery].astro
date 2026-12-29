@@ -10,6 +10,6 @@ export const getStaticPaths = () => (film.length ? [{ params: { gallery: 'photog
 <Base title="Photography" description="Film photographs by Runzi Ni.">
   <div class="masthead"><div class="wrap"><h1 class="page-title">Photography</h1></div></div>
   <section class="wrap page">
-    <Gallery photos={film} label="Film photographs" />
+    <div class="framed"><Gallery photos={film} label="Film photographs" /></div>
   </section>
 </Base>
