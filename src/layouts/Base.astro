@@ -70,8 +70,8 @@ const person = {
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer>
-      {contact && (
+    {contact && (
+      <footer>
         <div class="wrap">
           <h2>{profile.lookingFor.title}</h2>
           <div class="grid">
@@ -79,11 +79,8 @@ const person = {
             <Directory short={Astro.url.pathname === url('/')} />
           </div>
         </div>
-      )}
-      <p class="wrap small">
-        Built with Astro and Claude Code. <a href={`${profile.github}/MyPortfolio`}>See the source</a>
-      </p>
-    </footer>
+      </footer>
+    )}
     <script>
       const root = document.documentElement;
       const button = document.querySelector<HTMLButtonElement>('.mode')!;

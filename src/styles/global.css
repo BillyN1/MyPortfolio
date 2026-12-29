@@ -118,7 +118,6 @@ main > section:not(.hero, .page) { padding-bottom: clamp(56px, 8vw, 110px); }
 section > h2 { border-top: 4px solid var(--ink); padding-block: 14px clamp(24px, 3.500vw, 40px); }
 .project { padding-block: 16px clamp(36px, 5vw, 64px); }
 .project + .project, .entry + .entry { border-top: 1px solid var(--ink); }
-.project:last-child { padding-bottom: 0; }
 .project .meta, .entry .meta { margin-top: 4px; }
 .project .label { font-size: 1.375rem; line-height: 1.150; letter-spacing: -.02em; }
 .project-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--bold); overflow-wrap: anywhere; }
@@ -163,8 +162,8 @@ section > h2 { border-top: 4px solid var(--ink); padding-block: 14px clamp(24px,
 footer::before { content: ''; display: block; margin-inline: calc(max(0px, (100% - 1240px) / 2) + max(4vw, 18px)); border-top: 1px solid var(--ink); }
 footer h2 { padding-block: 14px clamp(18px, 2.500vw, 28px); }
 .wide-start { grid-column: 1 / 3; max-width: 34em; }
-footer .small { padding-block: clamp(32px, 5vw, 56px) 28px; }
-footer .small:first-child { padding-top: 14px; }
+footer { padding-bottom: clamp(40px, 6vw, 72px); }
+.colophon { border-top: 1px solid var(--ink); padding-top: 14px; }
 .directory li + li { border-top: 1px solid var(--ink); }
 .directory a { display: flex; align-items: center; min-height: 48px; font-weight: var(--bold); text-decoration: none; overflow-wrap: anywhere; }
 

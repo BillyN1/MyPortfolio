@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Figures from '../../components/Figures.astro';
 import Base from '../../layouts/Base.astro';
+import { profile } from '../../lib/profile';
 import { url } from '../../lib/url';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -24,5 +25,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         {data.images.length > 0 && <Figures images={data.images} />}
       </article>
     ))}
+    <p class="small colophon">
+      Built with Astro and Claude Code. <a href={`${profile.github}/MyPortfolio`}>See the source</a>
+    </p>
   </section>
 </Base>
