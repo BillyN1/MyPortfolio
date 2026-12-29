@@ -7,10 +7,10 @@
  */
 
 /* Titles: rxnGlyph Mesa by Runze Ni, after the date stamps of film cameras. SIL OFL 1.1.
-   If it cannot load, Monocraft by Idrees Hassan (SIL OFL 1.1), a Minecraft style pixel font. */
+   Letter widths are fitted by scripts/fit-font.py. If it cannot load, Monocraft by Idrees Hassan (SIL OFL 1.1), a Minecraft style pixel font. */
 @font-face {
   font-family: 'rxnGlyph Mesa';
-  src: url('../fonts/rxnGlyphMesa-Regular.woff2') format('woff2');
+  src: url('../fonts/rxnGlyphMesa-Fitted.woff2') format('woff2');
   font-display: swap;
 }
 :root {
@@ -51,7 +51,7 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 ul { list-style: none; }
 main { flex: 1; }
 strong, th { font-weight: var(--bold); }
-h1, h2 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; word-spacing: -.250em; color: var(--title); text-shadow: var(--title-glow); text-wrap: balance; }
+h1, h2 { font-family: 'rxnGlyph Mesa', Monocraft, Minecraft, monospace; letter-spacing: .064em; color: var(--title); text-shadow: var(--title-glow); text-wrap: balance; }
 /* The stroke is the letters' own colour. It grows each square and narrows its round hole, so
    that small titles stay solid. Each letter also carries half a cell of space on its left; the
    indent takes it back, to sit flush with the text. */
