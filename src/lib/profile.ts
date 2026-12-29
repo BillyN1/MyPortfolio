@@ -14,7 +14,7 @@ const schema = z.object({
   github: text,
   linkedin: text,
   resume: text,
-  lookingFor: z.object({ title: z.string(), text: z.string() }),
+  lookingFor: z.object({ title: z.string(), text: z.array(z.string()) }),
   research: z.array(z.object({ title: z.string(), url: text, role: z.string(), dates: z.string(), points: z.array(z.string()) })),
   education: z.array(z.object({ name: z.string(), details: z.array(z.string()), lists: z.array(labelled) })),
   activities: z.array(z.object({ name: z.string(), dates: z.string(), points: z.array(z.string()) })),

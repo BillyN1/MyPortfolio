@@ -4,10 +4,9 @@
 
 name: Runzi Ni # resume
 intro:
-  - Undergraduate, Division of Exploratory Studies # resume
-  - Freshman since Fall 2026
+  - Undeclared freshman at UIUC, Fall 2026
   - I am interested in engineering, especially hardware.
-description: Runzi Ni, undergraduate at the University of Illinois Urbana-Champaign, Division of Exploratory Studies.
+description: Runzi Ni, undergraduate at the University of Illinois Urbana-Champaign.
 
 email: runzini2@illinois.edu
 github: https://github.com/BillyN1
@@ -17,7 +16,10 @@ resume: Runzi_Ni_Resume.pdf
 
 lookingFor:
   title: Looking for a research lab
-  text: I am eager to learn, ready to work hard, and would love to join your lab.
+  text:
+    - I really want to learn how a lab works.
+    # \_ is a space that never breaks across lines
+    - "If you have room for a freshman, please\_email\_me!"
 
 # resume, all of it
 research:
