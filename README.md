@@ -21,7 +21,7 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| Intro, links, research, courses, activities | `src/data/profile.yaml` |
+| Intro, links, research, education, activities, skills | `src/data/profile.yaml` |
 | Projects | one Markdown file each in `src/content/projects/` |
 | Résumé | replace `public/Runzi_Ni_Resume.pdf` |
 | Photo captions | `src/data/photos.yaml` |

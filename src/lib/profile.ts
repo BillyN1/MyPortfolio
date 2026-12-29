@@ -4,19 +4,22 @@ import { z } from 'astro/zod';
 
 const text = z.string().nullish().transform((v) => v?.trim() ?? '');
 
+const labelled = z.object({ label: z.string(), text: z.string() });
+
 const schema = z.object({
   name: z.string(),
-  description: z.string(),
   affiliation: z.array(z.string()),
-  intro: z.string(),
+  intro: z.array(z.string()),
+  description: z.string(),
   email: text,
   github: text,
   linkedin: text,
   resume: text,
   lookingFor: z.object({ title: z.string(), text: z.string() }),
-  research: z.array(z.object({ title: z.string(), url: text, venue: z.string(), dates: z.string(), text: z.string() })),
-  study: z.array(z.object({ term: z.string(), courses: z.array(z.string()) })),
-  outside: z.array(z.object({ name: z.string(), text })),
+  research: z.array(z.object({ title: z.string(), url: text, role: z.string(), dates: z.string(), points: z.array(z.string()) })),
+  education: z.array(z.object({ name: z.string(), details: z.array(z.string()), lists: z.array(labelled) })),
+  activities: z.array(z.object({ name: z.string(), dates: z.string(), points: z.array(z.string()) })),
+  skills: z.array(labelled),
 });
 
 export const profile = schema.parse(load(readFileSync('src/data/profile.yaml', 'utf8')));

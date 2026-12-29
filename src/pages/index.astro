@@ -16,7 +16,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <h1>{profile.name}</h1>
     <p class="affiliation">{profile.affiliation.map((line) => <span>{line}</span>)}</p>
     <div class="grid">
-      <p class="intro">{profile.intro}</p>
+      <p class="intro">{profile.intro.map((line) => <span>{line}</span>)}</p>
       <ul class="sign">
         {profile.resume && <li><a href={url(profile.resume)} download><Arrow down />Download résumé</a></li>}
         {profile.email && <li><a href={`mailto:${profile.email}`}><Arrow />Email</a></li>}
@@ -33,15 +33,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <h3>{data.title}</h3>
           <p class="meta">{data.context}<br />{data.dates}</p>
         </div>
-        <div>
-          <p>{data.summary}</p>
-          <p class="meta">{data.builtWith}.</p>
-          <p class="links">
-            {body?.trim() && <a href={url(`/projects/${id}/`)}>How it works<span class="hidden">: {data.title}</span></a>}
-            {data.links.map((l) => <a href={l.href}>{l.label}<span class="hidden">: {data.title}</span></a>)}
-          </p>
-        </div>
-        <ul class="plain">{data.part.map((p) => <li>{p}.</li>)}</ul>
+        <ul class="plain">{data.points.map((p) => <li>{p}</li>)}</ul>
+        <ul class="project-links">
+          {body?.trim() && <li><a href={url(`/projects/${id}/`)}>How it works<span class="hidden">: {data.title}</span></a></li>}
+          {data.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
         {data.images.length > 0 && <Figures images={data.images} />}
       </article>
     ))}
@@ -49,45 +45,59 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   {featured.length > 0 && (
     <section class="wrap">
-      <h2>On film</h2>
+      <h2>Film photography</h2>
       <Gallery photos={featured} label="Selected film photographs" />
       {film.length > featured.length && <p class="links"><a href={url('/photography/')}>All {film.length} photographs</a></p>}
     </section>
   )}
 
   <section class="wrap" id="research">
-    <h2>Research</h2>
+    <h2>Research Experience</h2>
     {profile.research.map((r) => (
-      <article class="grid">
-        <p class="meta">{r.venue}<br />{r.dates}</p>
-        <div class="wide">
+      <article class="grid entry">
+        <div>
           <h3>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h3>
-          <p class="two">{r.text}</p>
+          <p class="meta">{r.role}<br />{r.dates}</p>
         </div>
+        <ul class="plain wide">{r.points.map((p) => <li>{p}</li>)}</ul>
       </article>
     ))}
   </section>
 
-  <section class="wrap">
-    <h2>Studying</h2>
-    <div class="grid">
-      {profile.study.map((s, i) => (
-        <div class:list={{ second: i === 0 }}>
-          <h3>{s.term}</h3>
-          <ul class="plain tight">{s.courses.map((c) => <li>{c}</li>)}</ul>
+  <section class="wrap" id="education">
+    <h2>Education</h2>
+    {profile.education.map((e) => (
+      <article class="grid entry">
+        <div>
+          <h3>{e.name}</h3>
+          <p class="meta">{e.details.map((line) => <span class="line">{line}</span>)}</p>
         </div>
-      ))}
-    </div>
+        {e.lists.map((l) => <p><strong class="line">{l.label}</strong>{l.text}</p>)}
+      </article>
+    ))}
   </section>
 
-  <section class="wrap" id="outside">
-    <h2>Outside class</h2>
-    {profile.outside.map((o) => (
-      <div class="grid row">
-        <h3>{o.name}</h3>
-        <p class="wide">{o.text}</p>
+  <section class="wrap" id="activities">
+    <h2>Leadership &amp; Activities</h2>
+    {profile.activities.map((a) => (
+      <article class="grid entry">
+        <div>
+          <h3>{a.name}</h3>
+          <p class="meta">{a.dates}</p>
+        </div>
+        <ul class="plain wide">{a.points.map((p) => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" id="skills">
+    <h2>Skills &amp; Interests</h2>
+    {profile.skills.map((s) => (
+      <div class="grid entry">
+        <h3>{s.label}</h3>
+        <p class="wide">{s.text}</p>
       </div>
     ))}
-    {life.length > 0 && <Gallery photos={life} label="Photographs from outside class" />}
+    {life.length > 0 && <Gallery photos={life} label="Photographs of my interests" />}
   </section>
 </Base>

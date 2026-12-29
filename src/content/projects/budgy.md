@@ -1,16 +1,15 @@
 ---
-order: 2
+# title, context, dates and points: word for word from the resume
+order: 1
 title: Budgy
-summary: A road-trip planner that starts from what your group can spend, built with five teammates.
-context: CS 124 Honors team project
-dates: August to December 2026
-builtWith: Firebase, with Git branches and pull requests for teamwork
-part:
-  - Built the shared photo album, which updates live for everyone on the trip, with Firebase Storage and security rules
-  - Developed the budget form and its input validation
-  - Developed the trip cost model
+context: CS 124 Honors Team Project
+dates: August 2026 - December 2026
+points:
+  - Built a group trip budget app with five teammates, using Git branches and pull requests
+  - Created a shared photo album feature with live updates, using Firebase Storage and security rules
+  - Developed the budget form, input validation, and a trip cost model
 links:
-  - { label: Open the app, href: "https://use-budgy.vercel.app" }
+  - { label: use-budgy.vercel.app, href: "https://use-budgy.vercel.app" }
 images:
-  - { src: ./images/budgy-form.webp, alt: "Budgy’s Plan a trip form, asking for the budget, number of people, trip length, start date and travel tier", caption: The budget form I built }
+  - { src: ./images/budgy-form.webp, alt: "The Plan a trip form in Budgy, asking for the budget, number of people, trip length, start date and travel tier", caption: The budget form }
 ---

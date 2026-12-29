@@ -8,11 +8,9 @@ const projects = defineCollection({
     z.object({
       order: z.number(),
       title: z.string(),
-      summary: z.string(),
       context: z.string(),
       dates: z.string(),
-      builtWith: z.string(),
-      part: z.array(z.string()).default([]),
+      points: z.array(z.string()),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       images: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).default([]),
     }),

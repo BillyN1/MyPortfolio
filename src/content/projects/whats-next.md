@@ -1,56 +1,45 @@
 ---
-order: 1
+# title, context, dates and points: word for word from the resume
+order: 2
 title: What’s next?
-summary: A web app that tells UIUC students when to leave for their next class.
-context: CS 124 project
-dates: October to December 2026
-builtWith: React, ical.js and browser storage, developed with Claude Code
-part:
-  - Imports a Google or Apple calendar file, with repeating events, cancellations and time zones
-  - Estimates walking, biking, bus and driving time from where you are, then shows a leave-by time
-  - Warns when two classes overlap or sit too far apart to make it
-  - Reads the schedule on the device and never uploads it
+context: CS 124 Project
+dates: October 2026 - December 2026
+points:
+  - Built a scheduling web app that notifies UIUC students when to leave for classes or events
+  - Worked with Claude Code to develop features including calendar import and estimated travel times
+  - Made updates to fix bugs and add new features based on feedback from classmates
 links:
-  - { label: Open the app, href: "https://billyn1.github.io/whatsnext/" }
-  - { label: Published code, href: "https://github.com/BillyN1/whatsnext" }
+  - { label: billyn1.github.io/whatsnext, href: "https://billyn1.github.io/whatsnext/" }
 images:
-  - { src: ./images/whats-next-week.webp, alt: "The week view in What’s next?, showing an example week of classes laid out from Monday to Friday", caption: Week view with an example schedule }
+  - { src: ./images/whats-next-week.webp, alt: "The week view in What’s next?, showing an example week of classes from Monday to Friday", caption: Week view with an example schedule }
   - { src: ./images/whats-next-leave-by.webp, alt: "The Next up screen on a phone, showing a physics lecture and the time to leave for it", caption: "Next up on a phone, with the time to leave" }
 ---
 
-## The estimate behind “leave by”
+## Travel time
 
-The app measures the straight-line distance from you to the building with the haversine formula, then multiplies it by 1.3, because campus paths don’t run straight. It divides that by a fixed speed for each way of travelling, and adds fixed time where a trip has some.
+The app finds the straight distance between you and the building with the haversine formula and multiplies it by 1.3, because paths are longer than a straight line. It divides the result by a fixed speed and adds time for parking or waiting.
 
-| Way of travelling | Speed used | Added time |
+| Way to travel | Speed | Added time |
 | --- | --- | --- |
 | Walk | 80 m/min | none |
 | Bike | 268 m/min | none |
-| Bus | 322 m/min | 10 min to reach the stop and wait |
-| Car | 402 m/min | 5 min to park |
+| Bus | 322 m/min | 10 min |
+| Car | 402 m/min | 5 min |
 
-You can also ask to arrive a few minutes early. With a 15-minute trip and a 5-minute margin, a 10:00 class shows a leave-by time of 9:40.
+This is a rough estimate. It does not know bus schedules or traffic, so the app links to Google Maps for a real route.
 
-The same estimate checks back-to-back classes and warns you when the gap is too short.
+## Calendar import
 
-## Where the estimate stops
+The app reads calendar files with ical.js, including weekly classes, cancelled classes and time zones. The file is read on the device and never uploaded.
 
-- It is a rough estimate. It doesn’t know bus schedules, traffic or hills, so the app links out to Google Maps and Transit for a real route.
-- Moving between rooms in one building isn’t estimated, and the app says so.
-- If it doesn’t recognise a building, the time is shown as unknown.
+## Updates
 
-## Reading other people’s calendars
+**November 2, 2026:** warnings for time conflicts, and cancelling a single class
 
-Calendar files are messier than they look: weekly classes that skip a week, single meetings that moved, events saved in another time zone. The app uses ical.js to parse them. Importing the same calendar again updates what was imported before, makes no copies, and leaves anything you added by hand alone.
+**November 3, 2026:** backup and restore
 
-A web page can’t alert you once it’s closed, so reminders work the other way around: the app writes a calendar file with an alert before each event, and your phone’s own calendar does the rest.
+**November 9, 2026:** warnings when there is too little time between classes
 
-## What changed after people used it
+**November 14, 2026:** semesters, arriving early, and cancelling classes for a break
 
-Classmates tried it, and I kept releasing fixes and features from their feedback.
-
-- **November 2:** time-conflict warnings, one-time cancellations, larger text and tap targets
-- **November 3:** backup and restore
-- **November 9:** warnings when there isn’t enough time to get between classes
-- **November 14:** separate semesters, an early-arrival margin, cancelling every class over a break
-- **November 28:** re-importing a calendar can remove events that are no longer in it
+**November 28, 2026:** removing old events when a calendar is imported again
