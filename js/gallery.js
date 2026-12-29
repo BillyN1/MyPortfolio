@@ -115,8 +115,7 @@ function drawGallery(container, folder, photos) {
   });
   viewer.addEventListener('close', () => links[current].focus());
 
-  const label = container.getAttribute('aria-label');
-  container.removeAttribute('aria-label');
+  const { label } = container.dataset;
   list.setAttribute('aria-label', label);
   viewer.setAttribute('aria-label', label);
   container.append(list, viewer);
