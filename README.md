@@ -2,8 +2,6 @@
 
 A static personal site: projects, research, coursework and film photography. Built with [Astro](https://astro.build) and TypeScript, deployed to GitHub Pages, developed with Claude Code.
 
-The camera on the home page is a working model of a horizontal cloth shutter. Two curtains cross a 36 mm frame in 14 ms, and the delay between them is the shutter speed. At 1/60 s the frame is fully open for a moment; at 1/1000 s only a 2.6 mm slit ever is. The code is in [`src/components/Shutter.astro`](src/components/Shutter.astro).
-
 ## Run it
 
 Needs Node.js 22.23 or newer.
