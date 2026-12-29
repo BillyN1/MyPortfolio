@@ -1,41 +1,51 @@
 # Runzi Ni’s portfolio
 
-A static personal site: projects, research, coursework and film photography. Built with [Astro](https://astro.build) and TypeScript, deployed to GitHub Pages, developed with Claude Code.
+A personal site in plain HTML, CSS and JavaScript: no framework, no packages and no build step. Developed with Claude Code.
 
-## Design
+Live at [billyn1.github.io/MyPortfolio](https://billyn1.github.io/MyPortfolio/).
 
-The layout follows the principles of the 1976 NASA Graphics Standards Manual (NHB 1430.2): one three-column grid, type set flush left, thin rules between subjects, and one of the manual’s blues. The site opens in dark mode, and a switch in the header changes to light. Titles are set in [rxnGlyph](https://github.com/runzeni/rxnGlyph) by Runze Ni (SIL OFL 1.1), with letter widths fitted by `scripts/fit-font.py`, modelled on the date stamps of film cameras, with [Monocraft](https://github.com/IdreesInc/Monocraft) (SIL OFL 1.1) as the fallback. The site uses none of NASA’s logos and has no connection to the agency.
+## Look at it on your computer
 
-## Run it
-
-Needs Node.js 22.23 or newer.
+Open `index.html` through a small local server, so that links to folders work:
 
 ```bash
-npm install
-npm run dev
+python3 -m http.server
 ```
 
-`npm run build` type-checks the project and writes the finished site to `dist/`.
+Then go to <http://localhost:8000>.
 
-## Change what it says
+## Files
 
-| To change | Edit |
+| Path | What it is |
 | --- | --- |
-| Intro, links, research, education, activities, skills | `src/data/profile.yaml` |
-| Projects | one Markdown file each in `src/content/projects/` |
-| Résumé | replace `public/Runzi_Ni_Resume.pdf` |
-| Photo captions | `src/data/photos.yaml` |
+| `index.html` | Home page |
+| `projects/`, `research/`, `activities/`, `photography/`, `contact/` | One `index.html` for each page |
+| `css/style.css` | All styles, with both colour modes at the top |
+| `js/site.js` | Dark and light switch |
+| `js/photos.js` | The list of photographs |
+| `js/gallery.js` | Lays the photographs out in even rows and opens the large view |
+| `tools/` | Helper scripts, not published |
 
-A project gets its own page once its file has text below the front matter. Sections with nothing in them, such as photography before the first picture, stay hidden.
+The header and the closing block are repeated in every page. When the menu, the email address or the closing text changes, change it in all of them.
 
 ## Add photographs
 
-1. Put the originals in `photos-inbox/`, which Git ignores.
-2. Run `npm run photos -- film` for film pictures, or `npm run photos -- life` for hobbies.
-3. Add captions in `src/data/photos.yaml`.
+```bash
+python3 -m pip install Pillow
+```
 
-The script shrinks each picture to 2400 px and removes its metadata, including any GPS position. The build then makes a WebP copy for each screen size.
+```bash
+python3 tools/add-photos.py film path/to/pictures/*.jpg
+```
+
+The script shrinks the pictures and removes their metadata, including any GPS position. Paste the lines it prints into `js/photos.js` and fill in the captions. Use `life` in place of `film` for the pictures on the Activities page. The Photos link appears in the menu once there is a film picture.
+
+## Design
+
+The layout follows the principles of the 1976 NASA Graphics Standards Manual (NHB 1430.2): one three-column grid, type set flush left, thin rules between subjects, and one of NASA’s blues. The site uses none of NASA’s logos and has no connection to the agency.
+
+Titles are set in [rxnGlyph](https://github.com/runzeni/rxnGlyph) by Runze Ni, modelled on the date stamps of film cameras, with letter widths fitted by `tools/fit-font.py`. The fallback is [Monocraft](https://github.com/IdreesInc/Monocraft) by Idrees Hassan. Both are under the SIL OFL 1.1, with the licenses in `fonts/`.
 
 ## Deploy
 
-In the repository’s settings, open Pages and set the source to GitHub Actions. After that, every push to `main` builds and publishes the site. The workflow reads the site’s address from GitHub, so the repository can be renamed freely.
+Every push to `main` publishes the files as they are, through GitHub Pages.

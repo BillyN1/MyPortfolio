@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GeoUIUC bug fix | Runzi Ni</title>
+    <meta name="description" content="GeoUIUC bug fix, a project by Runzi Ni." />
+    <meta name="theme-color" content="#0b3d91" />
+    <script src="../../js/site.js"></script>
+    <script src="../../js/photos.js" defer></script>
+    <script src="../../js/gallery.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="canonical" href="https://billyn1.github.io/MyPortfolio/projects/avatar-crash-fix/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GeoUIUC bug fix | Runzi Ni" />
+    <meta property="og:description" content="GeoUIUC bug fix, a project by Runzi Ni." />
+    <meta property="og:url" content="https://billyn1.github.io/MyPortfolio/projects/avatar-crash-fix/" />
+    <meta property="og:image" content="https://billyn1.github.io/MyPortfolio/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Runzi Ni",
+        "url": "https://billyn1.github.io/MyPortfolio/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+        "sameAs": ["https://github.com/BillyN1"]
+      }
+    </script>
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="home" href="../../">Runzi Ni</a>
+        <nav aria-label="Main">
+          <a href="../../projects/" aria-current="page">Projects</a>
+          <a href="../../research/">Research</a>
+          <a href="../../activities/">Activities</a>
+          <a href="../../photography/" data-photos hidden>Photos</a>
+          <a href="../../contact/">Contact</a>
+        </nav>
+        <button type="button" class="mode" aria-label="Light mode" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8"></circle>
+            <path d="M10 2a8 8 0 0 1 0 16z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="masthead">
+        <div class="wrap"><h1 class="page-title">GeoUIUC bug fix</h1></div>
+      </div>
+      <article class="wrap page">
+        <div class="grid lead">
+          <p class="meta">
+            CS 124 Honors
+            <br />
+            October 2026
+          </p>
+          <ul class="plain">
+            <li>
+              Fixed a crash on the results screen of a campus map game when a profile picture failed to load
+            </li>
+            <li>Added nine tests</li>
+          </ul>
+          <ul class="project-links">
+            <li>
+              <a href="https://github.com/BillyN1/FA26-MP-Codebases-GeoUIUC/commit/46dac59b35847660e5469f899f4b2e328f79c08d">See the change</a>
+            </li>
+            <li><a href="https://github.com/CS196Illinois/FA25-Group3">Original project</a></li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h2 id="problem">Problem</h2>
+          <p>
+            The game draws the profile picture on a canvas to make a map marker. It did not check that the
+            picture had loaded, so a missing or broken picture crashed the results screen.
+          </p>
+          <h2 id="fix">Fix</h2>
+          <p>
+            The marker now waits for the picture. If the picture is missing, fails, or takes longer than five
+            seconds, the game uses the default icon.
+          </p>
+          <h2 id="tests">Tests</h2>
+          <p>Nine tests cover missing, broken, blocked and slow pictures. They run without a browser.</p>
+        </div>
+        <p class="links back"><a href="../../projects/">All projects</a></p>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <h2>Looking for a research lab</h2>
+        <div class="grid">
+          <p class="wide-start">
+            <span class="line">I really want to learn how a lab works.</span>
+            <span class="line">If you have room for a freshman, please email me!</span>
+          </p>
+          <ul class="directory">
+            <li><a href="mailto:runzini2@illinois.edu">runzini2@illinois.edu</a></li>
+            <li><a href="../../Runzi_Ni_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a href="https://github.com/BillyN1">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

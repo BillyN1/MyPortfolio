@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>What’s next? | Runzi Ni</title>
+    <meta name="description" content="What’s next?, a project by Runzi Ni." />
+    <meta name="theme-color" content="#0b3d91" />
+    <script src="../../js/site.js"></script>
+    <script src="../../js/photos.js" defer></script>
+    <script src="../../js/gallery.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="canonical" href="https://billyn1.github.io/MyPortfolio/projects/whats-next/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="What’s next? | Runzi Ni" />
+    <meta property="og:description" content="What’s next?, a project by Runzi Ni." />
+    <meta property="og:url" content="https://billyn1.github.io/MyPortfolio/projects/whats-next/" />
+    <meta property="og:image" content="https://billyn1.github.io/MyPortfolio/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Runzi Ni",
+        "url": "https://billyn1.github.io/MyPortfolio/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+        "sameAs": ["https://github.com/BillyN1"]
+      }
+    </script>
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="home" href="../../">Runzi Ni</a>
+        <nav aria-label="Main">
+          <a href="../../projects/" aria-current="page">Projects</a>
+          <a href="../../research/">Research</a>
+          <a href="../../activities/">Activities</a>
+          <a href="../../photography/" data-photos hidden>Photos</a>
+          <a href="../../contact/">Contact</a>
+        </nav>
+        <button type="button" class="mode" aria-label="Light mode" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8"></circle>
+            <path d="M10 2a8 8 0 0 1 0 16z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="masthead">
+        <div class="wrap"><h1 class="page-title">What’s next?</h1></div>
+      </div>
+      <article class="wrap page">
+        <div class="grid lead">
+          <p class="meta">
+            CS 124 Project
+            <br />
+            October 2026 - December 2026
+          </p>
+          <ul class="plain">
+            <li>
+              Built a scheduling web app that notifies UIUC students when to leave for classes or events
+            </li>
+            <li>
+              Worked with Claude Code to develop features including calendar import and estimated travel times
+            </li>
+            <li>Made updates to fix bugs and add new features based on feedback from classmates</li>
+          </ul>
+          <ul class="project-links">
+            <li><a href="https://billyn1.github.io/whatsnext/">billyn1.github.io/whatsnext</a></li>
+          </ul>
+          <p class="captions">
+            <span>a. Week view with an example schedule</span>
+            <span>b. Next up on a phone, with the time to leave</span>
+          </p>
+          <div class="figures">
+            <div style="flex: 0.7407">
+              <img
+                src="../../images/whats-next-week-1600.webp"
+                srcset="
+                  ../../images/whats-next-week-600.webp   600w,
+                  ../../images/whats-next-week-1000.webp 1000w,
+                  ../../images/whats-next-week-1600.webp 1600w
+                "
+                alt="The week view in What’s next?, showing an example week of classes from Monday to Friday"
+                sizes="(max-width: 760px) 70vw, 578px"
+                loading="lazy"
+                width="2120"
+                height="1484"
+              />
+            </div>
+            <div style="flex: 0.2593">
+              <img
+                src="../../images/whats-next-leave-by-600.webp"
+                srcset="
+                  ../../images/whats-next-leave-by-300.webp 300w,
+                  ../../images/whats-next-leave-by-600.webp 600w
+                "
+                alt="The Next up screen on a phone, showing a physics lecture and the time to leave for it"
+                sizes="(max-width: 760px) 25vw, 203px"
+                loading="lazy"
+                width="780"
+                height="1560"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="prose">
+          <h2 id="travel-time">Travel time</h2>
+          <p>
+            The app finds the straight distance between you and the building with the haversine formula and
+            multiplies it by 1.3, because paths are longer than a straight line. It divides the result by a
+            fixed speed and adds time for parking or waiting.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Way to travel</th>
+                <th>Speed</th>
+                <th>Added time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Walk</td>
+                <td>80 m/min</td>
+                <td>none</td>
+              </tr>
+              <tr>
+                <td>Bike</td>
+                <td>268 m/min</td>
+                <td>none</td>
+              </tr>
+              <tr>
+                <td>Bus</td>
+                <td>322 m/min</td>
+                <td>10 min</td>
+              </tr>
+              <tr>
+                <td>Car</td>
+                <td>402 m/min</td>
+                <td>5 min</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            This is a rough estimate. It does not know bus schedules or traffic, so the app links to Google
+            Maps for a real route.
+          </p>
+          <h2 id="calendar-import">Calendar import</h2>
+          <p>
+            The app reads calendar files with ical.js, including weekly classes, cancelled classes and time
+            zones. The file is read on the device and never uploaded.
+          </p>
+          <h2 id="updates">Updates</h2>
+          <p>
+            <strong>November 2, 2026:</strong>
+            warnings for time conflicts, and cancelling a single class
+          </p>
+          <p>
+            <strong>November 3, 2026:</strong>
+            backup and restore
+          </p>
+          <p>
+            <strong>November 9, 2026:</strong>
+            warnings when there is too little time between classes
+          </p>
+          <p>
+            <strong>November 14, 2026:</strong>
+            semesters, arriving early, and cancelling classes for a break
+          </p>
+          <p>
+            <strong>November 28, 2026:</strong>
+            removing old events when a calendar is imported again
+          </p>
+        </div>
+        <p class="links back"><a href="../../projects/">All projects</a></p>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <h2>Looking for a research lab</h2>
+        <div class="grid">
+          <p class="wide-start">
+            <span class="line">I really want to learn how a lab works.</span>
+            <span class="line">If you have room for a freshman, please email me!</span>
+          </p>
+          <ul class="directory">
+            <li><a href="mailto:runzini2@illinois.edu">runzini2@illinois.edu</a></li>
+            <li><a href="../../Runzi_Ni_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a href="https://github.com/BillyN1">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
